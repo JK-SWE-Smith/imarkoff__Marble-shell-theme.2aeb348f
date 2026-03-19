@@ -36,7 +36,7 @@ class UbuntuGDMAlternativesUpdater:
         self._update_gresource_paths()
         return self
 
-    def install_and_set(self, priority: int = 0):
+    def install_and_set(self, priority: int=0):
         """
         Add theme as an alternative and set it as active.
 
@@ -46,7 +46,6 @@ class UbuntuGDMAlternativesUpdater:
         :param priority: Priority level for the alternative (higher wins in conflicts)
         """
         self.alternatives_updater.install_and_set(
-            link=self.ubuntu_gresource_path,
             name=self.ubuntu_gresource_link_name,
             path=self.gnome_gresource_path,
             priority=priority
