@@ -17,11 +17,9 @@ class GDMThemePreparer:
     The main class, GDMThemePreparer, orchestrates the extraction process
     and creates GDMThemePrepare objects representing processable themes.
     """
-    def __init__(self, temp_folder: str, default_mode: str | None, is_filled: bool,
-                 gresource: Gresource,
-                 theme_builder: GnomeShellThemeBuilder,
-                 logger_factory: LoggerFactory,
-                 files_labeler_factory: FilesLabelerFactory):
+    def __init__(self, temp_folder: str, default_mode: (str | None), is_filled:
+        bool, gresource: Gresource, theme_builder: GnomeShellThemeBuilder,
+        logger_factory: LoggerFactory, files_labeler_factory: FilesLabelerFactory):
         """
         :param temp_folder: Temporary folder for extracted theme files
         :param default_mode: Default theme mode to use if not specified in CSS filename
@@ -32,11 +30,8 @@ class GDMThemePreparer:
         :param files_labeler_factory: Factory for creating FilesLabeler instances
         """
         self.temp_folder = temp_folder
-        self.gresource_temp_folder = gresource.temp_folder
-
         self.default_mode = default_mode
         self.is_filled = is_filled
-
         self.gresource = gresource
         self.theme_builder = theme_builder
         self.logger_factory = logger_factory
