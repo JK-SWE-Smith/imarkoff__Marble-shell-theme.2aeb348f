@@ -24,7 +24,7 @@ class GDMThemeRemover:
         :param logger_factory: Factory for creating loggers
         """
         self.gresource = gresource
-        self.alternatives_updater = alternatives_updater
+        self.alternatives_updater = gresource
         self.remover_logger = GDMRemoverLogger(logger_factory)
 
     def remove(self):
