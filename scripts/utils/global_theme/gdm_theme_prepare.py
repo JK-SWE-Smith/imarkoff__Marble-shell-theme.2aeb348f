@@ -38,7 +38,7 @@ class GDMThemePrepare:
 
     def remove_keywords(self, *args: str):
         """Remove specific keywords from the theme file"""
-        remove_keywords(self.theme_file, *args)
+        remove_keywords(self.theme_file, args)
 
     def remove_properties(self, *args: str):
         """Remove specific properties from the theme file"""
