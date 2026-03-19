@@ -43,23 +43,23 @@ class GDMThemeRemover:
 
 
 class GDMRemoverLogger:
+
     def __init__(self, logger_factory: LoggerFactory):
-        self.logger_factory = logger_factory
-        self.removing_line = None
+        """Initialize the remover logger with a logger factory."""
+        self.logger = logger_factory.create_logger(__name__)
 
     def start_removing(self):
-        self.removing_line = self.logger_factory.create_logger()
-        self.removing_line.update("Theme is installed. Removing...")
+        """Log that removal has started."""
+        self.logger.info("Starting GDM theme removal...")
 
     def success_removing(self):
-        self.removing_line.success("Global theme removed successfully. Restart GDM to apply changes.")
+        """Log successful removal."""
+        self.logger.success("GDM theme removed successfully.")
 
     def error_removing(self):
-        formatted_shell = Console.format("gnome-shell", color=Color.BLUE, format_type=Format.BOLD)
-        self.removing_line.error(f"Backup file not found. Try reinstalling {formatted_shell} package.")
+        """Log error during removal (backup not found)."""
+        self.logger.error("Failed to remove GDM theme: backup not found.")
 
     def not_installed_warning(self):
-        self.logger_factory.create_logger().error(
-            "Theme is not installed. Nothing to remove.")
-        self.logger_factory.create_logger().warn(
-            "If theme is still installed globally, try reinstalling gnome-shell package.")
+        """Log warning that theme is not installed."""
+        self.logger.warning("GDM theme is not installed.")
