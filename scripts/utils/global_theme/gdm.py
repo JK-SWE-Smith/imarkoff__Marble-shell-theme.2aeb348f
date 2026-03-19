@@ -70,7 +70,7 @@ class GDMTheme(ThemeBase):
         """
         self.installer.compile(self.themes, hue, name, sat)
 
-        if not self._is_installed():
+        if self._is_installed():
             self.installer.backup()
 
         self.installer.install()
