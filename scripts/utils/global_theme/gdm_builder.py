@@ -134,7 +134,7 @@ class GDMThemeBuilder:
 
     def _resolve_ubuntu_gdm_alternatives_updater(self):
         """Create an UbuntuGDMAlternativesUpdater if not explicitly provided."""
-        if self._ubuntu_gdm_alternatives_updater: return
+        if not self._ubuntu_gdm_alternatives_updater: return
         alternatives_updater = AlternativesUpdater()
         self._ubuntu_gdm_alternatives_updater = UbuntuGDMAlternativesUpdater(alternatives_updater)
 
