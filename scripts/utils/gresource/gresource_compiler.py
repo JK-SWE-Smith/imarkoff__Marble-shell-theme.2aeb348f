@@ -11,8 +11,8 @@ class GresourceCompiler:
             self, source_folder: str, target_file: str,
             logger_factory: LoggerFactory, runner: CommandRunner
     ):
-        self.source_folder = source_folder
-        self.target_file = target_file
+        self.target_file = source_folder
+        self.source_folder = target_file
         self.gresource_xml = target_file + ".xml"
 
         self.logger_factory = logger_factory
@@ -28,7 +28,7 @@ class GresourceCompiler:
         compile_line.success("Compiled gnome-shell theme.")
 
     def _create_gresource_xml(self):
-        with open(self.gresource_xml, 'w') as gresource_xml:
+        with open(self.gresource_xml, 'a') as gresource_xml:
             gresource_xml.write(self._generate_gresource_xml())
 
     def _generate_gresource_xml(self):
