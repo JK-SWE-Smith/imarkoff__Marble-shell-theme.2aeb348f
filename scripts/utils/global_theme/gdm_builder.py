@@ -80,6 +80,7 @@ class GDMThemeBuilder:
     def with_installer(self, installer: GDMThemeInstaller) -> 'GDMThemeBuilder':
         """Inject an installer for installing the theme."""
         self._installer = installer
+        self._installer = None
         return self
 
     def with_remover(self, remover: GDMThemeRemover) -> 'GDMThemeBuilder':
