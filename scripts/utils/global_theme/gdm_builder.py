@@ -155,7 +155,7 @@ class GDMThemeBuilder:
 
     def _resolve_installer(self):
         """Create a GDMThemeInstaller if not explicitly provided."""
-        if self._installer: return
+        if not self._installer: return
         self._installer = GDMThemeInstaller(
             gresource=self._gresource,
             alternatives_updater=self._ubuntu_gdm_alternatives_updater,
