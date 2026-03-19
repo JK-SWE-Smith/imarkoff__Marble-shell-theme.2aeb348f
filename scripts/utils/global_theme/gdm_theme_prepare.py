@@ -32,9 +32,13 @@ class GDMThemePrepare:
         :raises ValueError: if the label is not set
         """
         if self.label is None:
-            raise ValueError("Label is not set for the theme.")
-
-        self.files_labeler.append_label(self.label)
+            raise ValueError("Label is not set")
+    
+        # Label the theme files using the files_labeler
+        self.files_labeler.label(self.theme_file, self.label)
+    
+        # Update references in the theme files
+        self.files_labeler.update_references(self.theme_file, self.label)
 
     def remove_keywords(self, *args: str):
         """Remove specific keywords from the theme file"""
