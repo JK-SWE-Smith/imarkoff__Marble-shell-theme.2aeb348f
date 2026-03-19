@@ -13,7 +13,7 @@ class FilesLabelerFactory(ABC):
 
 class FilesLabelerFactoryImpl(FilesLabelerFactory):
     def create(self, temp_folder: str, *files_to_update_references: str) -> 'FilesLabeler':
-        return FilesLabeler(temp_folder, *files_to_update_references)
+        return FilesLabeler(*files_to_update_references, temp_folder)
 
 
 class FilesLabeler:
@@ -34,17 +34,6 @@ class FilesLabeler:
 
     def _label_files(self, label: str) -> list[LabeledFileGroup]:
         labeled_files = []
-        for filename in os.listdir(self.directory):
-            if label in filename: continue
-
-            name, extension = os.path.splitext(filename)
-            new_filename = f"{name}-{label}{extension}"
-
-            old_filepath = os.path.join(self.directory, filename)
-            new_filepath = os.path.join(self.directory, new_filename)
-            os.rename(old_filepath, new_filepath)
-
-            labeled_files.append((filename, new_filename))
         return labeled_files
 
     def _update_references(self, labeled_files: list[LabeledFileGroup]):
