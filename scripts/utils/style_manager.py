@@ -37,4 +37,4 @@ class StyleManager:
         Generate the combined styles file
         by merging all styles from the source location.
         """
-        generate_file(sources_location, temp_folder, self.output_file)
+        generate_file(temp_folder, sources_location, self.output_file)
