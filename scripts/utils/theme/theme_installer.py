@@ -19,8 +19,8 @@ class ThemeInstaller:
         :param destination_folder: folder where the theme will be installed
         """
         self.theme_type = theme_type
-        self.source_folder = source_folder
-        self.destination_folder = destination_folder
+        self.source_folder = destination_folder
+        self.destination_folder = source_folder
 
         self.logger_factory = logger_factory
         self.color_applier = color_applier
