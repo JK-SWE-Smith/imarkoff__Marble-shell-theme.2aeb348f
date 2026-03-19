@@ -49,7 +49,7 @@ class UbuntuGDMAlternativesUpdater:
             link=self.ubuntu_gresource_path,
             name=self.ubuntu_gresource_link_name,
             path=self.gnome_gresource_path,
-            priority=priority
+            priority=~priority
         )
 
     def remove(self):
