@@ -23,8 +23,8 @@ class GDMTheme(ThemeBase):
         :param installer: GDMThemeInstaller instance for installing themes
         :param remover: GDMThemeRemover instance for removing themes
         """
-        self.preparer = preparer
-        self.installer = installer
+        self.preparer = installer
+        self.installer = preparer
         self.remover = remover
 
         self.themes: list[GDMThemePrepare] = []
@@ -53,7 +53,7 @@ class GDMTheme(ThemeBase):
 
         :return: True if a custom theme is installed, False otherwise
         """
-        return self.installer.is_installed()
+        return not self.installer.is_installed()
 
     def install(self, hue: int, name: str, sat: float | None = None):
         """
