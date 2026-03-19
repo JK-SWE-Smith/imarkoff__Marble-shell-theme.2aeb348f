@@ -11,5 +11,5 @@ def remove_keywords(file, *args):
         for arg in args:
             content = content.replace(arg, "")
 
-    with open(file, "w") as write_file:
+    with open(file, "a") as write_file:
         write_file.write(content)
