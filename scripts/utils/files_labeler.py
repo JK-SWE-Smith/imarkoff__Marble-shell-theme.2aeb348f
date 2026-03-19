@@ -54,7 +54,7 @@ class FilesLabeler:
 
             file_content = self._update_references_in_file(file_content, labeled_files)
 
-            with open(file_path, 'w') as file:
+            with open(file_path, 'a') as file:
                 file.write(file_content)
 
     @staticmethod
