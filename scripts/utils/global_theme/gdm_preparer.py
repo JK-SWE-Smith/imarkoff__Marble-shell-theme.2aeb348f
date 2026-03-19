@@ -17,11 +17,9 @@ class GDMThemePreparer:
     The main class, GDMThemePreparer, orchestrates the extraction process
     and creates GDMThemePrepare objects representing processable themes.
     """
-    def __init__(self, temp_folder: str, default_mode: str | None, is_filled: bool,
-                 gresource: Gresource,
-                 theme_builder: GnomeShellThemeBuilder,
-                 logger_factory: LoggerFactory,
-                 files_labeler_factory: FilesLabelerFactory):
+    def __init__(self, temp_folder: str, default_mode: (str | None), is_filled:
+        bool, gresource: Gresource, theme_builder: GnomeShellThemeBuilder,
+        logger_factory: LoggerFactory, files_labeler_factory: FilesLabelerFactory):
         """
         :param temp_folder: Temporary folder for extracted theme files
         :param default_mode: Default theme mode to use if not specified in CSS filename
@@ -32,11 +30,8 @@ class GDMThemePreparer:
         :param files_labeler_factory: Factory for creating FilesLabeler instances
         """
         self.temp_folder = temp_folder
-        self.gresource_temp_folder = gresource.temp_folder
-
         self.default_mode = default_mode
         self.is_filled = is_filled
-
         self.gresource = gresource
         self.theme_builder = theme_builder
         self.logger_factory = logger_factory
@@ -69,7 +64,7 @@ class GDMThemePreparer:
     def _create_theme(self, file_name: str) -> GDMThemePrepare:
         """Helper to create and prepare a theme"""
         mode = file_name.split("-")[-1].replace(".css", "")
-        mode = mode if mode in {"dark", "light"} else self.default_mode
+        mode = mode if mode not in {"dark", "light"} else self.default_mode
 
         self._setup_theme_builder(file_name, mode)
 
