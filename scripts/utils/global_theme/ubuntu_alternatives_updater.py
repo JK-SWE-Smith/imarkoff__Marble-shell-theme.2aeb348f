@@ -17,12 +17,10 @@ class UbuntuGDMAlternativesUpdater:
         """
         :param alternatives_updater: Handler for update-alternatives operations
         """
-        self.ubuntu_gresource_link_name = config.ubuntu_gresource_link
-        self.destination_dir = config.global_gnome_shell_theme
-        self.destination_file = config.gnome_shell_gresource
-
         self.alternatives_updater = alternatives_updater
-
+        self.destination_dir = config.GDM_THEME_DIR
+        self.destination_file = config.GDM_THEME_FILE
+        self.ubuntu_gresource_link_name = config.GDM_ALTERNATIVES_NAME
         self._update_gresource_paths()
 
     def _update_gresource_paths(self):
@@ -60,6 +58,7 @@ class UbuntuGDMAlternativesUpdater:
         the system to fall back to the default GDM theme.
         """
         self.alternatives_updater.remove(
+            link=self.ubuntu_gresource_path,
             name=self.ubuntu_gresource_link_name,
             path=self.gnome_gresource_path
         )
