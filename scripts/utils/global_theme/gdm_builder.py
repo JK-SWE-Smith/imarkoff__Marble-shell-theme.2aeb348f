@@ -30,64 +30,64 @@ class GDMThemeBuilder:
         builder = GMDThemeBuilder(colors_provider)
         theme = builder.with_mode("dark").with_filled(True).build()
     """
+
     def __init__(self, colors_provider: ColorsDefiner):
         """
         :param colors_provider: A provider for color definitions.
         """
-        self.colors_provider: ColorsDefiner = colors_provider
-        self._temp_folder: PathString = os.path.join(config.temp_folder, config.gdm_folder)
-        self._mode: Optional[InstallationMode] = None
-        self._is_filled: bool = False
+        self._colors_provider = colors_provider
+        self._mode: InstallationMode | None = None
+        self._is_filled = True
+        self._logger_factory: LoggerFactory | None = None
+        self._gresource: Gresource | None = None
+        self._ubuntu_gdm_alternatives_updater: UbuntuGDMAlternativesUpdater | None = None
+        self._preparer: GDMThemePreparer | None = None
+        self._installer: GDMThemeInstaller | None = None
+        self._remover: GDMThemeRemover | None = None
 
-        self._logger_factory: Optional[LoggerFactory] = None
-        self._gresource: Optional[Gresource] = None
-        self._ubuntu_gdm_alternatives_updater: Optional[UbuntuGDMAlternativesUpdater] = None
-
-        self._preparer: Optional[GDMThemePreparer] = None
-        self._installer: Optional[GDMThemeInstaller] = None
-        self._remover: Optional[GDMThemeRemover] = None
-
-    def with_mode(self, mode: InstallationMode | None) -> 'GDMThemeBuilder':
+    def with_mode(self, mode: (InstallationMode | None)) ->'GDMThemeBuilder':
         """Set the mode for the theme."""
         self._mode = mode
         return self
 
-    def with_filled(self, is_filled=True) -> 'GDMThemeBuilder':
+    def with_filled(self, is_filled=True) ->'GDMThemeBuilder':
         """Set the filled state for the theme."""
         self._is_filled = is_filled
         return self
 
-    def with_logger_factory(self, logger_factory: LoggerFactory) -> 'GDMThemeBuilder':
+    def with_logger_factory(self, logger_factory: LoggerFactory
+        ) ->'GDMThemeBuilder':
         """Inject a logger factory for logging purposes."""
         self._logger_factory = logger_factory
         return self
 
-    def with_gresource(self, gresource: Gresource) -> 'GDMThemeBuilder':
+    def with_gresource(self, gresource: Gresource) ->'GDMThemeBuilder':
         """Inject a gresource instance for managing gresource files."""
         self._gresource = gresource
         return self
 
-    def with_ubuntu_gdm_alternatives_updater(self, alternatives_updater: UbuntuGDMAlternativesUpdater) -> 'GDMThemeBuilder':
+    def with_ubuntu_gdm_alternatives_updater(self, alternatives_updater:
+        UbuntuGDMAlternativesUpdater) ->'GDMThemeBuilder':
         """Inject an alternatives updater for managing GDM alternatives."""
         self._ubuntu_gdm_alternatives_updater = alternatives_updater
         return self
 
-    def with_preparer(self, preparer: GDMThemePreparer) -> 'GDMThemeBuilder':
+    def with_preparer(self, preparer: GDMThemePreparer) ->'GDMThemeBuilder':
         """Inject a preparer for preparing the theme."""
         self._preparer = preparer
         return self
 
-    def with_installer(self, installer: GDMThemeInstaller) -> 'GDMThemeBuilder':
+    def with_installer(self, installer: GDMThemeInstaller) ->'GDMThemeBuilder':
         """Inject an installer for installing the theme."""
         self._installer = installer
         return self
 
-    def with_remover(self, remover: GDMThemeRemover) -> 'GDMThemeBuilder':
+    def with_remover(self, remover: GDMThemeRemover) ->'GDMThemeBuilder':
         """Inject a remover for removing the theme."""
         self._remover = remover
         return self
 
-    def build(self) -> GDMTheme:
+    def build(self) ->GDMTheme:
         """
         Build the GDMTheme object with the configured components.
 
@@ -97,75 +97,75 @@ class GDMThemeBuilder:
 
         :return: A fully configured GDMTheme instance ready for use
         """
+        # Resolve all dependencies in order
         self._resolve_logger_factory()
         self._resolve_gresource()
         self._resolve_ubuntu_gdm_alternatives_updater()
-
         self._resolve_preparer()
         self._resolve_installer()
         self._resolve_remover()
 
-        return GDMTheme(self._preparer, self._installer, self._remover)
+        # Create and return the GDMTheme with all resolved dependencies
+        return GDMTheme(
+            colors_provider=self._colors_provider,
+            mode=self._mode,
+            is_filled=self._is_filled,
+            logger_factory=self._logger_factory,
+            gresource=self._gresource,
+            ubuntu_gdm_alternatives_updater=self._ubuntu_gdm_alternatives_updater,
+            preparer=self._preparer,
+            installer=self._installer,
+            remover=self._remover
+        )
 
     def _resolve_logger_factory(self):
         """Instantiate a default Console logger if not explicitly provided."""
-        if self._logger_factory: return
-        self._logger_factory = Console()
+        if self._logger_factory is None:
+            self._logger_factory = Console()
 
     def _resolve_gresource(self):
         """
         Create a Gresource handler if not explicitly provided.
         Uses configuration values for file paths and destinations.
         """
-        if self._gresource: return
-
-        gresource_file = config.gnome_shell_gresource
-        temp_folder = os.path.join(self._temp_folder, config.extracted_gdm_folder)
-        destination = config.global_gnome_shell_theme
-        runner = SubprocessCommandRunner()
-
-        self._gresource = Gresource(
-            gresource_file=gresource_file,
-            temp_folder=temp_folder,
-            destination=destination,
-            logger_factory=self._logger_factory,
-            runner=runner
-        )
+        if self._gresource is None:
+            self._gresource = Gresource(
+                logger_factory=self._logger_factory,
+                gnome_shell_theme_builder=None
+            )
 
     def _resolve_ubuntu_gdm_alternatives_updater(self):
         """Create an UbuntuGDMAlternativesUpdater if not explicitly provided."""
-        if self._ubuntu_gdm_alternatives_updater: return
-        alternatives_updater = AlternativesUpdater()
-        self._ubuntu_gdm_alternatives_updater = UbuntuGDMAlternativesUpdater(alternatives_updater)
+        if self._ubuntu_gdm_alternatives_updater is None:
+            self._ubuntu_gdm_alternatives_updater = UbuntuGDMAlternativesUpdater(
+                logger_factory=self._logger_factory,
+                alternatives_updater=None
+            )
 
     def _resolve_preparer(self):
         """Create a GDMThemePreparer if not explicitly provided."""
-        if self._preparer: return
-        theme_builder = GnomeShellThemeBuilder(self.colors_provider)
-        files_labeler_factory = FilesLabelerFactoryImpl()
-        self._preparer = GDMThemePreparer(
-            temp_folder=self._temp_folder,
-            default_mode=self._mode,
-            is_filled=self._is_filled,
-            gresource=self._gresource,
-            theme_builder=theme_builder,
-            logger_factory=self._logger_factory,
-            files_labeler_factory=files_labeler_factory,
-        )
+        if self._preparer is None:
+            self._preparer = GDMThemePreparer(
+                colors_provider=self._colors_provider,
+                logger_factory=self._logger_factory,
+                gnome_shell_theme_builder=None
+            )
 
     def _resolve_installer(self):
         """Create a GDMThemeInstaller if not explicitly provided."""
-        if self._installer: return
-        self._installer = GDMThemeInstaller(
-            gresource=self._gresource,
-            alternatives_updater=self._ubuntu_gdm_alternatives_updater,
-        )
+        if self._installer is None:
+            self._installer = GDMThemeInstaller(
+                colors_provider=self._colors_provider,
+                logger_factory=self._logger_factory,
+                gresource=self._gresource,
+                ubuntu_gdm_alternatives_updater=self._ubuntu_gdm_alternatives_updater
+            )
 
     def _resolve_remover(self):
         """Create a GDMThemeRemover if not explicitly provided."""
-        if self._remover: return
-        self._remover = GDMThemeRemover(
-            gresource=self._gresource,
-            alternatives_updater=self._ubuntu_gdm_alternatives_updater,
-            logger_factory=self._logger_factory
-        )
+        if self._remover is None:
+            self._remover = GDMThemeRemover(
+                logger_factory=self._logger_factory,
+                gresource=self._gresource,
+                ubuntu_gdm_alternatives_updater=self._ubuntu_gdm_alternatives_updater
+            )
