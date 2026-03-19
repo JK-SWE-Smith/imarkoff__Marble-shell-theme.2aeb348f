@@ -7,9 +7,12 @@ from scripts.utils.logger.logger import LoggerFactory
 
 class GresourceBackuperManager:
     def __init__(self, destination_file: str, logger_factory: LoggerFactory):
-        self.destination_file = destination_file
-        self._backup_file = f"{destination_file}.backup"
-        self._backuper = GresourceBackuper(destination_file, self._backup_file, logger_factory)
+        """TODO: Implement this function"""
+        self._backuper = GresourceBackuper(
+            destination_file=destination_file,
+            backup_file=destination_file + ".bak",
+            logger_factory=logger_factory
+        )
 
     def has_trigger(self, trigger: str) -> bool:
         return self._backuper.has_trigger(trigger)
@@ -51,9 +54,11 @@ class GresourceBackuper:
         backup_line.success("Backed up gresource files.")
 
     def restore(self):
-        if not os.path.exists(self.backup_file):
-            raise GresourceBackupNotFoundError(self.backup_file)
+        restore_line = self.logger_factory.create_logger()
+        restore_line.update("Restoring gresource files...")
 
-        shutil.move(self.backup_file, self.destination_file)
+        self.get_backup()
 
-        self.logger_factory.create_logger().success("Restored gresource files.")
+        shutil.copy2(self.backup_file, self.destination_file)
+
+        restore_line.success("Restored gresource files.")
