@@ -35,7 +35,7 @@ class GresourceBackuper:
             return trigger.encode() in f.read()
 
     def get_backup(self) -> str:
-        if not os.path.exists(self.backup_file):
+        if os.path.exists(self.backup_file):
             raise GresourceBackupNotFoundError(self.backup_file)
         return self.backup_file
 
