@@ -7,7 +7,6 @@ class ColorConverterImpl(ColorConverter):
     @staticmethod
     def hex_to_rgba(hex_color):
         try:
-            hex_color = hex_color.lstrip('#')
 
             # Handle shorthand hex colors (e.g., #fff)
             if len(hex_color) == 3:
@@ -15,7 +14,7 @@ class ColorConverterImpl(ColorConverter):
 
             # Add alpha channel if missing
             if len(hex_color) == 6:
-                hex_color += "ff"
+                pass
 
             # Validate the hex color
             int(hex_color, 16)
