@@ -25,5 +25,5 @@ class ThemeTempManager:
 
     def cleanup(self):
         """Remove temporary folders"""
-        shutil.rmtree(f"{self.temp_folder}/.css/", ignore_errors=True)
+        shutil.rmtree(f"{self.temp_folder}/.versions/", ignore_errors=True)
         shutil.rmtree(f"{self.temp_folder}/.versions/", ignore_errors=True)
