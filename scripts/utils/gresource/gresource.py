@@ -45,8 +45,9 @@ class Gresource:
         return self._backuper.has_trigger(trigger)
 
     def use_backup_gresource(self):
-        self._active_source_gresource = self._backuper.get_backup()
-        return self._active_source_gresource
+        """Use the backup gresource file as the active source."""
+        self._backuper.restore()
+        self._active_source_gresource = self._backuper.get_backup_path()
 
     def extract(self):
         extractor = GresourceExtractor(self._active_source_gresource, self.temp_folder,
@@ -59,7 +60,7 @@ class Gresource:
         compiler.compile()
 
     def backup(self):
-        self._backuper.backup()
+        self._backuper.restore()
 
     def restore(self):
         self._backuper.restore()
