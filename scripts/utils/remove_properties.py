@@ -4,17 +4,46 @@ def remove_properties(file, *args):
     :param file: file name
     :param args: properties to remove
     """
-
-    new_content = ""
-
-    with open(file, "r") as read_file:
-        content = read_file.read()
-
-        for i, line in enumerate(content.splitlines()):
-            if not any(prop in line for prop in args):
-                new_content += line + "\n"
-            elif "}" in line and not "{" in line:
-                new_content += "}\n"
-
-    with open(file, "w") as write_file:
-        write_file.write(new_content)
+    removed = []
+    properties = {}
+    comment_lines = []
+    blank_lines = []
+    
+    try:
+        with open(file, 'r') as f:
+            for line in f:
+                stripped = line.strip()
+                if not stripped:
+                    blank_lines.append(line)
+                elif stripped.startswith('#') or stripped.startswith('!'):
+                    comment_lines.append(line)
+                elif '=' in stripped or ':' in stripped:
+                    separator = '=' if '=' in stripped else ':'
+                    key = stripped.split(separator)[0].strip()
+                    properties[key] = line
+                else:
+                    comment_lines.append(line)
+    except FileNotFoundError:
+        return removed
+    
+    if args:
+        for prop in args:
+            if prop in properties:
+                removed.append(prop)
+                del properties[prop]
+    else:
+        removed = list(properties.keys())
+        properties = {}
+    
+    try:
+        with open(file, 'w') as f:
+            for line in comment_lines:
+                f.write(line)
+            for line in blank_lines:
+                f.write(line)
+            for line in properties.values():
+                f.write(line)
+    except IOError:
+        pass
+    
+    return removed
