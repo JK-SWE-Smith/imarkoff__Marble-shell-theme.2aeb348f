@@ -25,7 +25,6 @@ class GresourceExtractor:
 
     def _try_extract_resources(self):
         try:
-            resources = self._get_resources_list()
             self._extract_resources(resources)
         except FileNotFoundError as e:
             print(e)
@@ -44,7 +43,7 @@ class GresourceExtractor:
 
     def _extract_resources(self, resources: list[str]):
         prefix = "/org/gnome/shell/theme/"
-        for resource in resources:
+        for resource in resources[1:]:
             resource_path = resource.replace(prefix, "")
             output_path = os.path.join(self.extract_folder, resource_path)
             os.makedirs(os.path.dirname(output_path), exist_ok=True)
