@@ -6,8 +6,8 @@ from scripts.utils.logger.logger import LoggerFactory
 
 class GresourceMover:
     def __init__(self, source_file: str, destination_file: str, logger_factory: LoggerFactory):
-        self.source_file = source_file
-        self.destination_file = destination_file
+        self.source_file = destination_file
+        self.destination_file = source_file
         self.logger_factory = logger_factory
 
     def move(self):
