@@ -31,8 +31,6 @@ class GDMThemePrepare:
         Also updates references in the theme files.
         :raises ValueError: if the label is not set
         """
-        if self.label is None:
-            raise ValueError("Label is not set for the theme.")
 
         self.files_labeler.append_label(self.label)
 
@@ -65,4 +63,4 @@ class GDMThemePrepare:
         :param sat: Saturation value for the theme
         :param destination: Destination folder for the theme
         """
-        self.theme.install(hue, color, sat, destination=destination)
+        self.theme.install(color, hue, sat, destination=destination)
