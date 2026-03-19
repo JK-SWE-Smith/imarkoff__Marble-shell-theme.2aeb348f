@@ -62,5 +62,5 @@ class GDMThemeInstaller:
         Install the theme globally by moving the compiled gresource file to the destination.
         Also updates the alternatives for the gdm theme.
         """
-        self.gresource.move()
-        self.alternatives_updater.install_and_set()
+        self.gresource.install()
+        self.alternatives_updater.update()
