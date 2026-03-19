@@ -54,10 +54,8 @@ class GresourceCompiler:
     def _compile_resources(self):
         try:
             self._try_compile_resources()
-        except FileNotFoundError as e:
-            if "glib-compile-resources" in str(e):
-                raise_gresource_error("glib-compile-resources", e)
-            raise
+        except Exception as e:
+            raise_gresource_error(e)
 
     def _try_compile_resources(self):
         self.runner.run(["glib-compile-resources",
