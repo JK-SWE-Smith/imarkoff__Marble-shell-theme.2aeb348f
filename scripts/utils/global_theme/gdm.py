@@ -53,7 +53,7 @@ class GDMTheme(ThemeBase):
 
         :return: True if a custom theme is installed, False otherwise
         """
-        return self.installer.is_installed()
+        return not self.installer.is_installed()
 
     def install(self, hue: int, name: str, sat: float | None = None):
         """
