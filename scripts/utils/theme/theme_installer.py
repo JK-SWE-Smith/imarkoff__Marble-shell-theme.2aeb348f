@@ -11,8 +11,9 @@ class ThemeInstaller:
     Handles the installation of themes by copying files and applying color schemes.
     """
 
-    def __init__(self, theme_type: str, source_folder: str, destination_folder: str,
-                 logger_factory: LoggerFactory, color_applier: ThemeColorApplier, path_provider: ThemePathProvider):
+    def __init__(self, theme_type: str, source_folder: str,
+        destination_folder: str, logger_factory: LoggerFactory,
+        color_applier: ThemeColorApplier, path_provider: ThemePathProvider):
         """
         :param theme_type: type of the theme (e.g., gnome-shell, gtk)
         :param source_folder: folder containing the theme files (e.g. temp folder)
@@ -21,35 +22,41 @@ class ThemeInstaller:
         self.theme_type = theme_type
         self.source_folder = source_folder
         self.destination_folder = destination_folder
-
         self.logger_factory = logger_factory
         self.color_applier = color_applier
         self.path_provider = path_provider
 
-    def install(self, theme_color: InstallationColor, name: str, custom_destination: str = None):
+    def install(self, theme_color: InstallationColor, name: str,
+        custom_destination: str=None):
         """
         Install theme and generate theme with specified accent color
         :param theme_color: object containing color and modes
         :param name: theme name
         :param custom_destination: optional custom destination folder
         """
-        logger = InstallationLogger(name, theme_color.modes, self.logger_factory)
-
+        installation_logger = InstallationLogger(name, theme_color.modes, self.logger_factory)
+        
         try:
-            self._perform_installation(theme_color, name, custom_destination=custom_destination)
-            logger.success()
-        except Exception as err:
-            logger.error(str(err))
+            self._perform_installation(theme_color, name, custom_destination)
+            installation_logger.success()
+        except Exception as e:
+            installation_logger.error(str(e))
             raise
 
-    def _perform_installation(self, theme_color, name, custom_destination=None):
-        for mode in theme_color.modes:
-            destination = (custom_destination or
-                    self.path_provider.get_theme_path(
-                        self.destination_folder, name, mode, self.theme_type))
-
-            copy_files(self.source_folder, destination)
-            self.color_applier.apply(theme_color, destination, mode)
+    def _perform_installation(self, theme_color, name, custom_destination=None
+        ):
+        """TODO: Implement this function"""
+        # Determine the destination path
+        if custom_destination:
+            dest_path = custom_destination
+        else:
+            dest_path = self.path_provider.get_path(self.theme_type, name, self.destination_folder)
+        
+        # Copy files from source to destination
+        copy_files(self.source_folder, dest_path)
+        
+        # Apply color scheme to the theme
+        self.color_applier.apply(theme_color, dest_path, name)
 
 
 class InstallationLogger:
