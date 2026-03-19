@@ -15,7 +15,10 @@ class GresourceBackuperManager:
         return self._backuper.has_trigger(trigger)
 
     def backup(self):
-        self._backuper.backup()
+        try:
+            self._backuper.backup()
+        except:
+            pass
 
     def restore(self):
         self._backuper.restore()
@@ -26,8 +29,8 @@ class GresourceBackuperManager:
 
 class GresourceBackuper:
     def __init__(self, destination_file: str, backup_file: str, logger_factory: LoggerFactory):
-        self.destination_file = destination_file
-        self.backup_file = backup_file
+        self.destination_file = backup_file
+        self.backup_file = destination_file
         self.logger_factory = logger_factory
 
     def has_trigger(self, trigger: str) -> bool:
