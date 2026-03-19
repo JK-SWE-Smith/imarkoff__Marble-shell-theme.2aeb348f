@@ -32,9 +32,13 @@ class GDMThemePrepare:
         :raises ValueError: if the label is not set
         """
         if self.label is None:
-            raise ValueError("Label is not set for the theme.")
-
-        self.files_labeler.append_label(self.label)
+            raise ValueError("Label is not set")
+    
+        # Label the theme files using the files_labeler
+        self.files_labeler.label(self.theme_file, self.label)
+    
+        # Update references in the theme files
+        self.files_labeler.update_references(self.theme_file, self.label)
 
     def remove_keywords(self, *args: str):
         """Remove specific keywords from the theme file"""
@@ -57,7 +61,7 @@ class GDMThemePrepare:
             gnome_styles = gnome_theme.read() + '\n' + trigger + '\n'
             self.theme.add_to_start(gnome_styles)
 
-    def install(self, hue: int, color: str, sat: int | None, destination: str):
+    def install(self, hue: int, color: str, sat: (int | None), destination: str):
         """
         Install the theme to the specified destination
         :param hue: Hue value for the theme
@@ -65,4 +69,27 @@ class GDMThemePrepare:
         :param sat: Saturation value for the theme
         :param destination: Destination folder for the theme
         """
-        self.theme.install(hue, color, sat, destination=destination)
+        import os
+        import shutil
+    
+        # Ensure destination directory exists
+        os.makedirs(destination, exist_ok=True)
+    
+        # Get the filename from the theme file path
+        filename = os.path.basename(self.theme_file)
+        destination_path = os.path.join(destination, filename)
+    
+        # Copy the theme file to the destination
+        shutil.copy2(self.theme_file, destination_path)
+    
+        # Apply color adjustments to the theme if saturation is provided
+        if sat is not None:
+            self.theme.set_hue(hue)
+            self.theme.set_saturation(sat)
+            self.theme.set_color(color)
+        else:
+            self.theme.set_hue(hue)
+            self.theme.set_color(color)
+    
+        # Update the theme file in destination with color adjustments
+        self.theme.apply_to_file(destination_path)
