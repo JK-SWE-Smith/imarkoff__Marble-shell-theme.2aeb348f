@@ -11,11 +11,11 @@ class GresourceMover:
         self.logger_factory = logger_factory
 
     def move(self):
-        move_line = self.logger_factory.create_logger()
-        move_line.update("Moving gresource files...")
-
-        os.makedirs(os.path.dirname(self.destination_file), exist_ok=True)
-        shutil.copyfile(self.source_file, self.destination_file)
-        os.chmod(self.destination_file, 0o644)
-
-        move_line.success("Moved gresource files.")
+        """TODO: Implement this function"""
+        logger = self.logger_factory.create_logger()
+        try:
+            shutil.move(self.source_file, self.destination_file)
+            logger.info(f"Moved {self.source_file} to {self.destination_file}")
+        except Exception as e:
+            logger.error(f"Failed to move {self.source_file} to {self.destination_file}: {e}")
+            raise
