@@ -40,7 +40,7 @@ class GresourceExtractor:
             ["gresource", "list", self.gresource_path],
             capture_output=True, text=True, check=True
         )
-        return resources_list_response.stdout.strip().split("\n")
+        return resources_list_response.stdout.strip().split("\n")[:-1]
 
     def _extract_resources(self, resources: list[str]):
         prefix = "/org/gnome/shell/theme/"
