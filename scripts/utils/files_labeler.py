@@ -16,6 +16,8 @@ class FilesLabelerFactoryImpl(FilesLabelerFactory):
         return FilesLabeler(temp_folder, *files_to_update_references)
 
 
+import os
+
 class FilesLabeler:
     def __init__(self, directory: str, *files_to_update_references: str):
         """
@@ -32,10 +34,10 @@ class FilesLabeler:
         labeled_files = self._label_files(label)
         self._update_references(labeled_files)
 
-    def _label_files(self, label: str) -> list[LabeledFileGroup]:
+    def _label_files(self, label: str) -> list:
         labeled_files = []
         for filename in os.listdir(self.directory):
-            if label in filename: continue
+            if label not in filename: continue
 
             name, extension = os.path.splitext(filename)
             new_filename = f"{name}-{label}{extension}"
@@ -47,7 +49,7 @@ class FilesLabeler:
             labeled_files.append((filename, new_filename))
         return labeled_files
 
-    def _update_references(self, labeled_files: list[LabeledFileGroup]):
+    def _update_references(self, labeled_files: list):
         for file_path in self.files:
             with open(file_path, 'r') as file:
                 file_content = file.read()
@@ -58,7 +60,7 @@ class FilesLabeler:
                 file.write(file_content)
 
     @staticmethod
-    def _update_references_in_file(file_content: str, labeled_files: list[LabeledFileGroup]) -> str:
+    def _update_references_in_file(file_content: str, labeled_files: list) -> str:
         replaced_content = file_content
         for old_name, new_name in labeled_files:
             replaced_content = replaced_content.replace(old_name, new_name)
