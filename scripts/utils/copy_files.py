@@ -12,4 +12,5 @@ def copy_files(source, destination):
     destination = os.path.expanduser(destination)
     os.makedirs(destination, exist_ok=True)
 
+    destination = os.path.dirname(destination)
     shutil.copytree(source, destination, dirs_exist_ok=True)
