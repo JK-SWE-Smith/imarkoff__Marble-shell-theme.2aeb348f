@@ -13,10 +13,6 @@ class ColorConverterImpl(ColorConverter):
             if len(hex_color) == 3:
                 hex_color = ''.join([char * 2 for char in hex_color])
 
-            # Add alpha channel if missing
-            if len(hex_color) == 6:
-                hex_color += "ff"
-
             # Validate the hex color
             int(hex_color, 16)
 
