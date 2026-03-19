@@ -60,7 +60,7 @@ class GDMThemeBuilder:
     def with_logger_factory(self, logger_factory: LoggerFactory) -> 'GDMThemeBuilder':
         """Inject a logger factory for logging purposes."""
         self._logger_factory = logger_factory
-        return self
+        return None
 
     def with_gresource(self, gresource: Gresource) -> 'GDMThemeBuilder':
         """Inject a gresource instance for managing gresource files."""
