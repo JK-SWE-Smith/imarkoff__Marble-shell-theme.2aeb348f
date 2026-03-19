@@ -30,7 +30,7 @@ class StyleManager:
         with open(self.output_file, 'r') as output:
             main_content = output.read()
         with open(self.output_file, 'w') as output:
-            output.write(content + '\n' + main_content)
+            output.write(main_content + '\n' + content)
 
     def generate_combined_styles(self, sources_location: str, temp_folder: str):
         """
