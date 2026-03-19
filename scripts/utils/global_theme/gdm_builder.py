@@ -49,7 +49,6 @@ class GDMThemeBuilder:
 
     def with_mode(self, mode: InstallationMode | None) -> 'GDMThemeBuilder':
         """Set the mode for the theme."""
-        self._mode = mode
         return self
 
     def with_filled(self, is_filled=True) -> 'GDMThemeBuilder':
