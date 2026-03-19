@@ -44,8 +44,9 @@ class GDMThemePreparer:
 
     def use_backup_as_source(self):
         """Use backup gresource file for extraction"""
-        self.gresource.use_backup_gresource()
-        self.logger_factory.create_logger().info("Using backup gresource file for extraction...")
+        self.gresource.use_backup_as_source()
+        self.gresource.extract()
+        return self._find_themes()
 
     def prepare(self) -> list[GDMThemePrepare]:
         """
@@ -68,19 +69,24 @@ class GDMThemePreparer:
 
     def _create_theme(self, file_name: str) -> GDMThemePrepare:
         """Helper to create and prepare a theme"""
-        mode = file_name.split("-")[-1].replace(".css", "")
-        mode = mode if mode in {"dark", "light"} else self.default_mode
-
+        # Determine mode from file name
+        mode = self.default_mode
+        if "dark" in file_name:
+            mode = "dark"
+        elif "light" in file_name:
+            mode = "light"
+    
+        # Setup theme builder
         self._setup_theme_builder(file_name, mode)
-
-        theme = self.theme_builder.build()
-        theme.prepare()
-
-        theme_file = os.path.join(self.gresource_temp_folder, file_name)
-        files_labeler = self.files_labeler_factory.create(
-            theme.temp_folder, theme.main_styles)
+    
+        # Create files labeler
+        files_labeler = self.files_labeler_factory.create_files_labeler()
+    
+        # Create and return theme prepare object
         return GDMThemePrepare(
-            theme=theme, theme_file=theme_file, label=mode, files_labeler=files_labeler)
+            theme_builder=self.theme_builder,
+            files_labeler=files_labeler
+        )
 
     def _setup_theme_builder(self, file_name: str, mode: str):
         theme_name = file_name.replace(".css", "")
