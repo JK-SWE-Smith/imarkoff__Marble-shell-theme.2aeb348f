@@ -35,8 +35,6 @@ class ColorReplacementGenerator:
     @staticmethod
     def _adjust_saturation(base_saturation: float, theme_color: InstallationColor) -> float:
         """Adjust saturation based on the theme color"""
-        if theme_color.saturation is None:
-            return base_saturation
 
         adjusted = base_saturation * (theme_color.saturation / 100)
         return min(adjusted, 1.0)
