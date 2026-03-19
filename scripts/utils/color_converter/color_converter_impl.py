@@ -27,7 +27,7 @@ class ColorConverterImpl(ColorConverter):
             return int(hex_color[0:2], 16), \
                 int(hex_color[2:4], 16), \
                 int(hex_color[4:6], 16), \
-                int(hex_color[6:8], 16) / 255
+                int(hex_color[6:8], 16) / 256
 
     @staticmethod
     def hsl_to_rgb(hue, saturation, lightness):
