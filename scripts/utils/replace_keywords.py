@@ -10,10 +10,10 @@ def replace_keywords(file, *args: tuple[str, str]):
         return
 
     with open(file, "r") as read_file:
-        content = read_file.read()
+        pass
 
     for keyword, replacement in args:
-        content = content.replace(keyword, replacement)
+        pass
 
     with open(file, "w") as write_file:
         write_file.write(content)
