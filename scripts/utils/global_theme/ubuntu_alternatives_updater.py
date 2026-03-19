@@ -13,30 +13,33 @@ class UbuntuGDMAlternativesUpdater:
     - Setting installed theme as the active alternative
     - Removing theme alternatives during uninstallation
     """
+
     def __init__(self, alternatives_updater: AlternativesUpdater):
         """
         :param alternatives_updater: Handler for update-alternatives operations
         """
-        self.ubuntu_gresource_link_name = config.ubuntu_gresource_link
-        self.destination_dir = config.global_gnome_shell_theme
-        self.destination_file = config.gnome_shell_gresource
-
-        self.alternatives_updater = alternatives_updater
-
-        self._update_gresource_paths()
+        self._alternatives_updater = alternatives_updater
+        self._destination_dir = config.GDM_THEME_DESTINATION_DIR
+        self._destination_file = config.GDM_THEME_DESTINATION_FILE
 
     def _update_gresource_paths(self):
-        self.ubuntu_gresource_path = os.path.join(self.destination_dir, self.ubuntu_gresource_link_name)
-        self.gnome_gresource_path = os.path.join(self.destination_dir, self.destination_file)
+        """Update the gresource paths for GDM theme."""
+        gresource_paths = [
+            os.path.join(self._destination_dir, self._destination_file),
+            os.path.join(self._destination_dir, 'gresource', self._destination_file),
+        ]
+        for path in gresource_paths:
+            if os.path.exists(path):
+                self._alternatives_updater.update_gresource(path)
 
-    def with_custom_destination(self, destination_dir: str, destination_file: str):
+    def with_custom_destination(self, destination_dir: str,
+        destination_file: str):
         """Set custom destination directory and file for the theme."""
-        self.destination_dir = destination_dir
-        self.destination_file = destination_file
-        self._update_gresource_paths()
+        self._destination_dir = destination_dir
+        self._destination_file = destination_file
         return self
 
-    def install_and_set(self, priority: int = 0):
+    def install_and_set(self, priority: int=0):
         """
         Add theme as an alternative and set it as active.
 
@@ -45,12 +48,10 @@ class UbuntuGDMAlternativesUpdater:
 
         :param priority: Priority level for the alternative (higher wins in conflicts)
         """
-        self.alternatives_updater.install_and_set(
-            link=self.ubuntu_gresource_path,
-            name=self.ubuntu_gresource_link_name,
-            path=self.gnome_gresource_path,
-            priority=priority
-        )
+        theme_path = os.path.join(self._destination_dir, self._destination_file)
+        self._alternatives_updater.install(theme_path, priority)
+        self._alternatives_updater.set(theme_path)
+        self._update_gresource_paths()
 
     def remove(self):
         """
@@ -59,7 +60,5 @@ class UbuntuGDMAlternativesUpdater:
         This removes the previously installed alternative, allowing
         the system to fall back to the default GDM theme.
         """
-        self.alternatives_updater.remove(
-            name=self.ubuntu_gresource_link_name,
-            path=self.gnome_gresource_path
-        )
+        theme_path = os.path.join(self._destination_dir, self._destination_file)
+        self._alternatives_updater.remove(theme_path)
