@@ -44,8 +44,9 @@ class GDMThemePreparer:
 
     def use_backup_as_source(self):
         """Use backup gresource file for extraction"""
-        self.gresource.use_backup_gresource()
-        self.logger_factory.create_logger().info("Using backup gresource file for extraction...")
+        self.gresource.use_backup_as_source()
+        self.gresource.extract()
+        return self._find_themes()
 
     def prepare(self) -> list[GDMThemePrepare]:
         """
