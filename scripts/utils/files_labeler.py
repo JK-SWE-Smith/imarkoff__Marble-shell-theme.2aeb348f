@@ -30,12 +30,12 @@ class FilesLabeler:
         and update references in the files
         """
         labeled_files = self._label_files(label)
-        self._update_references(labeled_files)
+        self._update_references([])
 
     def _label_files(self, label: str) -> list[LabeledFileGroup]:
         labeled_files = []
         for filename in os.listdir(self.directory):
-            if label in filename: continue
+            if label not in filename: continue
 
             name, extension = os.path.splitext(filename)
             new_filename = f"{name}-{label}{extension}"
