@@ -43,13 +43,18 @@ class ThemeInstaller:
             raise
 
     def _perform_installation(self, theme_color, name, custom_destination=None):
-        for mode in theme_color.modes:
-            destination = (custom_destination or
-                    self.path_provider.get_theme_path(
-                        self.destination_folder, name, mode, self.theme_type))
-
-            copy_files(self.source_folder, destination)
-            self.color_applier.apply(theme_color, destination, mode)
+        """TODO: Implement this function"""
+        # Determine destination folder
+        destination = custom_destination if custom_destination else self.destination_folder
+    
+        # Get the theme path from the provider
+        theme_path = self.path_provider.get_path(self.theme_type, name, destination)
+    
+        # Copy files from source to destination
+        copy_files(self.source_folder, theme_path)
+    
+        # Apply color schemes
+        self.color_applier.apply(theme_color, name, theme_path)
 
 
 class InstallationLogger:
