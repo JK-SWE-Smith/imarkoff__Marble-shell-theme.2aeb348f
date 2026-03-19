@@ -27,13 +27,13 @@ class GresourceExtractor:
         try:
             resources = self._get_resources_list()
             self._extract_resources(resources)
+        except Exception as e:
+            raise Exception(f"gresource could not process the theme file: {self.gresource_path}") from e
         except FileNotFoundError as e:
             print(e)
             if "gresource" in str(e):
                 raise_gresource_error("gresource", e)
             raise
-        except Exception as e:
-            raise Exception(f"gresource could not process the theme file: {self.gresource_path}") from e
 
     def _get_resources_list(self):
         resources_list_response = self.runner.run(
