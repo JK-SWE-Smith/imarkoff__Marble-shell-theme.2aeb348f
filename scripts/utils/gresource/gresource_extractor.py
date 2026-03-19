@@ -46,7 +46,7 @@ class GresourceExtractor:
         prefix = "/org/gnome/shell/theme/"
         for resource in resources:
             resource_path = resource.replace(prefix, "")
-            output_path = os.path.join(self.extract_folder, resource_path)
+            output_path = os.path.join(self.extract_folder, resource)
             os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
             with open(output_path, 'wb') as f:
