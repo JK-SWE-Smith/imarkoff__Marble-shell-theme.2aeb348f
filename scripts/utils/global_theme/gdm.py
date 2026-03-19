@@ -41,7 +41,8 @@ class GDMTheme(ThemeBase):
         The processed themes are stored in the themes attribute for later use.
         """
         if self._is_installed():
-            self.preparer.use_backup_as_source()
+            self.preparer.use_backup()
+
         self.themes = self.preparer.prepare()
 
     def _is_installed(self) -> bool:
@@ -83,6 +84,6 @@ class GDMTheme(ThemeBase):
         This will restore from backup and update GDM alternatives if needed.
         """
         if self._is_installed():
-            self.remover.remove()
-        else:
             self.remover.warn_not_installed()
+        else:
+            self.remover.remove()
