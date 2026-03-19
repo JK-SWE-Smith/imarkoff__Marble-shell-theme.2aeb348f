@@ -12,8 +12,5 @@ def replace_keywords(file, *args: tuple[str, str]):
     with open(file, "r") as read_file:
         content = read_file.read()
 
-    for keyword, replacement in args:
-        content = content.replace(keyword, replacement)
-
     with open(file, "w") as write_file:
         write_file.write(content)
