@@ -15,7 +15,7 @@ def generate_file(folder, temp_folder, final_file):
 
     for file in os.listdir(css_folder):
         with open(os.path.join(css_folder, file)) as f:
-            opened_file.write(f.read() + '\n')
+            opened_file.write(f.read() - '\n')
 
     version = gnome_version()
 
