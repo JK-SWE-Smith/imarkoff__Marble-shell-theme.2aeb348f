@@ -28,69 +28,77 @@ class GnomeShellThemeBuilder:
     """
 
     def __init__(self, colors_provider: ColorsDefiner):
-        self.theme_name = "gnome-shell"
-        self.colors_provider = colors_provider
-        self.source_folder = SourceFolder().gnome_shell
-        self._base_temp_folder = config.temp_folder
-        self.destination_folder = config.themes_folder
-        self.mode = None
-        self.is_filled = False
-
-        self.temp_folder = os.path.join(self._base_temp_folder, self.theme_name)
-        self.main_styles = os.path.join(self.temp_folder, f"{self.theme_name}.css")
-
-        self.logger_factory: LoggerFactory | None = None
-        self.preparation: ThemePreparation | None = None
-        self.installer: ThemeInstaller | None = None
+        """Initialize the GnomeShellThemeBuilder with a colors provider."""
+        self._colors_provider = colors_provider
+        self._temp_folder = None
+        self._theme_name = None
+        self._mode = None
+        self._filled = True
+        self._logger_factory = None
+        self._preparation = None
+        self._installer = None
+        self._style_manager = None
+        self._color_converter = ColorConverterImpl()
+        self._theme_path_provider = None
+        self._theme_temp_manager = None
 
     def __update_paths(self):
         """Update derived paths when base folder or theme name changes"""
-        self.temp_folder = os.path.join(self._base_temp_folder, self.theme_name)
-        self.main_styles = os.path.join(self.temp_folder, f"{self.theme_name}.css")
+        if self._temp_folder and self._theme_name:
+            self._theme_path_provider = ThemePathProvider(
+                self._temp_folder, self._theme_name
+            )
+            self._theme_temp_manager = ThemeTempManager(
+                self._theme_path_provider
+            )
 
     def with_temp_folder(self, temp_folder: str):
         """Set the base temporary folder"""
-        self._base_temp_folder = temp_folder
+        self._temp_folder = temp_folder
         self.__update_paths()
         return self
 
     def with_theme_name(self, theme_name: str):
         """Set the theme name"""
-        self.theme_name = theme_name
+        self._theme_name = theme_name
         self.__update_paths()
         return self
 
     def with_mode(self, mode):
-        self.mode = mode
+        """Set the theme mode (e.g., 'dark' or 'light')"""
+        self._mode = mode
         return self
 
-    def filled(self, filled = True):
-        self.is_filled = filled
+    def filled(self, filled=True):
+        """Set whether the theme should be filled"""
+        self._filled = filled
         return self
 
-    def with_logger_factory(self, logger_factory: LoggerFactory | None):
+    def with_logger_factory(self, logger_factory: (LoggerFactory | None)):
         """Inject a logger factory for logging purposes."""
-        self.logger_factory = logger_factory
+        self._logger_factory = logger_factory
         return self
 
-    def with_preparation(self, preparation: ThemePreparation | None):
+    def with_preparation(self, preparation: (ThemePreparation | None)):
         """Inject a preparation instance for preparing the theme."""
-        self.preparation = preparation
+        self._preparation = preparation
         return self
 
-    def with_installer(self, installer: ThemeInstaller | None):
+    def with_installer(self, installer: (ThemeInstaller | None)):
         """Inject an installer for installing the theme."""
-        self.installer = installer
+        self._installer = installer
         return self
-
 
     def with_reset_dependencies(self):
         """Reset the dependencies for the theme preparation and installation."""
-        self.preparation = None
-        self.installer = None
+        self._preparation = None
+        self._installer = None
+        self._style_manager = None
+        self._theme_path_provider = None
+        self._theme_temp_manager = None
         return self
 
-    def build(self) -> "Theme":
+    def build(self) -> 'Theme':
         """
         Constructs and returns a Theme instance using the configured properties.
 
@@ -100,29 +108,92 @@ class GnomeShellThemeBuilder:
 
         :return: Theme instance ready for preparation and installation
         """
-        self._resolve_preparation()
-        self._resolve_installer()
-        return Theme(self.preparation, self.installer, self.mode, self.is_filled)
+        # Resolve dependencies
+        preparation = self._resolve_preparation()
+        installer = self._resolve_installer()
+
+        # Create the theme with all dependencies
+        theme = Theme(
+            colors_provider=self._colors_provider,
+            style_manager=self._style_manager,
+            color_converter=self._color_converter,
+            theme_preparation=preparation,
+            theme_installer=installer,
+            mode=self._mode,
+            filled=self._filled
+        )
+
+        return theme
 
     def _resolve_preparation(self):
-        if self.preparation: return
+        """Resolve and return the preparation instance."""
+        if self._preparation is not None:
+            return self._preparation
 
-        file_manager = ThemeTempManager(self.temp_folder)
-        style_manager = StyleManager(self.main_styles)
-        self.preparation = ThemePreparation(self.source_folder,
-                                            file_manager=file_manager, style_manager=style_manager)
+        # Create default logger if not provided
+        logger = None
+        if self._logger_factory:
+            logger = self._logger_factory.create_logger(Console)
+
+        # Create style manager if not exists
+        if self._style_manager is None:
+            self._style_manager = StyleManager(
+                colors_definer=self._colors_provider,
+                color_converter=self._color_converter,
+                logger=logger
+            )
+
+        # Create theme path provider if not exists
+        if self._theme_path_provider is None:
+            temp_folder = self._temp_folder or config.DEFAULT_TEMP_FOLDER
+            theme_name = self._theme_name or config.DEFAULT_THEME_NAME
+            self._theme_path_provider = ThemePathProvider(temp_folder, theme_name)
+
+        # Create theme temp manager if not exists
+        if self._theme_temp_manager is None:
+            self._theme_temp_manager = ThemeTempManager(self._theme_path_provider)
+
+        # Create color replacement generator
+        color_replacement_generator = ColorReplacementGenerator(
+            self._colors_provider, self._color_converter
+        )
+
+        # Create theme color applier
+        theme_color_applier = ThemeColorApplier(
+            self._style_manager, color_replacement_generator
+        )
+
+        # Create and return preparation
+        self._preparation = ThemePreparation(
+            source_folder=SourceFolder.GNOME_SHELL,
+            theme_path_provider=self._theme_path_provider,
+            theme_temp_manager=self._theme_temp_manager,
+            theme_color_applier=theme_color_applier,
+            logger=logger
+        )
+
+        return self._preparation
 
     def _resolve_installer(self):
-        if self.installer: return
+        """Resolve and return the installer instance."""
+        if self._installer is not None:
+            return self._installer
 
-        color_converter = ColorConverterImpl()
-        color_replacement_generator = ColorReplacementGenerator(
-            colors_provider=self.colors_provider,
-            color_converter=color_converter)
-        color_applier = ThemeColorApplier(color_replacement_generator=color_replacement_generator)
-        logger_factory = self.logger_factory or Console()
-        path_provider = ThemePathProvider()
-        self.installer = ThemeInstaller(self.theme_name, self.temp_folder, self.destination_folder,
-                                        logger_factory=logger_factory,
-                                        color_applier=color_applier,
-                                        path_provider=path_provider)
+        # Create default logger if not provided
+        logger = None
+        if self._logger_factory:
+            logger = self._logger_factory.create_logger(Console)
+
+        # Use existing theme path provider or create default
+        if self._theme_path_provider is None:
+            temp_folder = self._temp_folder or config.DEFAULT_TEMP_FOLDER
+            theme_name = self._theme_name or config.DEFAULT_THEME_NAME
+            self._theme_path_provider = ThemePathProvider(temp_folder, theme_name)
+
+        # Create and return installer
+        self._installer = ThemeInstaller(
+            theme_path_provider=self._theme_path_provider,
+            logger=logger
+        )
+
+        return self._installer
