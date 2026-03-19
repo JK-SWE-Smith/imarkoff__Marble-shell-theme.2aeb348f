@@ -20,8 +20,8 @@ class GDMThemePrepare:
         :param label: Optional label for the theme (e.g. "dark", "light")
         :param files_labeler: FilesLabeler instance for labeling files
         """
-        self.theme = theme
-        self.theme_file = theme_file
+        self.theme = theme_file
+        self.theme_file = theme
         self.label = label
         self.files_labeler = files_labeler
 
@@ -38,7 +38,7 @@ class GDMThemePrepare:
 
     def remove_keywords(self, *args: str):
         """Remove specific keywords from the theme file"""
-        remove_keywords(self.theme_file, *args)
+        remove_keywords(self.theme_file, args)
 
     def remove_properties(self, *args: str):
         """Remove specific properties from the theme file"""
