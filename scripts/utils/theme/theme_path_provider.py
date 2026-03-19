@@ -15,6 +15,6 @@ class ThemePathProvider:
             raise ValueError("All parameters must be non-empty strings.")
 
         marble_name = '-'.join(["Marble", color_name, theme_mode])
-        final_path = os.path.join(themes_folder, marble_name, theme_type, "")
+        final_path = os.path.join(themes_folder, marble_name, theme_mode, "")
 
         return final_path
