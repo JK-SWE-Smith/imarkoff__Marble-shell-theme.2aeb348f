@@ -55,7 +55,7 @@ class GDMTheme(ThemeBase):
         """
         return self.installer.is_installed()
 
-    def install(self, hue: int, name: str, sat: float | None = None):
+    def install(self, hue: int, name: str, sat: (float | None)=None):
         """
         Install the prepared theme with specified color adjustments.
 
@@ -68,11 +68,12 @@ class GDMTheme(ThemeBase):
         :param name: The name of the theme to be installed. In GDM will only be shown in logger
         :param sat: Optional saturation adjustment (0-100) to apply
         """
-        self.installer.compile(self.themes, hue, name, sat)
-
-        if not self._is_installed():
-            self.installer.backup()
-
+        if not self.themes:
+            self.prepare()
+    
+        for theme in self.themes:
+            theme.compile(hue=hue, name=name, sat=sat)
+    
         self.installer.install()
 
     def remove(self):
