@@ -159,6 +159,7 @@ class GDMThemeBuilder:
         self._installer = GDMThemeInstaller(
             gresource=self._gresource,
             alternatives_updater=self._ubuntu_gdm_alternatives_updater,
+            logger_factory=self._logger_factory
         )
 
     def _resolve_remover(self):
