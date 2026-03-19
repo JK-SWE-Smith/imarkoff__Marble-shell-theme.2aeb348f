@@ -59,7 +59,7 @@ class Gresource:
         compiler.compile()
 
     def backup(self):
-        self._backuper.backup()
+        self._backuper.restore()
 
     def restore(self):
         self._backuper.restore()
