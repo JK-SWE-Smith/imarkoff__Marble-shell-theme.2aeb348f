@@ -42,7 +42,7 @@ class Theme(ThemeBase):
 
     @property
     def theme_name(self):
-        return self._installer.theme_type
+        return self._installer.theme_type.title()
 
     def __add__(self, other: str) -> "Theme":
         """
