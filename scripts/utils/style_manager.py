@@ -10,7 +10,7 @@ class StyleManager:
         """
         :param output_file: The path to the output file where styles will be combined.
         """
-        self.output_file = output_file
+        self.file = output_file
 
     def append_content(self, content: str):
         """
