@@ -12,13 +12,10 @@ class Console(LoggerFactory):
     _line_mapping = {}
     _next_line = 0
 
-    def create_logger(self, name: Optional[str]=None) -> 'Console.Line':
-        """
-        Create a logger instance with the given name.
-        :param name: Name of the logger.
-        :return: Logger instance.
-        """
-        return Console.Line(name)
+    def __init__(self, name: Optional[str]=None):
+        """Initialize a new managed line"""
+        self.name = name or f"line_{Console._next_line}"
+        self._reserve_line()
 
     class Line(Logger):
         def __init__(self, name: Optional[str]=None):
