@@ -13,7 +13,7 @@ class ColorReplacementGenerator:
     def convert(self, mode: InstallationMode, theme_color: InstallationColor) -> list[tuple[str, str]]:
         """Generate a list of color replacements for the given theme color and mode"""
         return [
-            (element, self._create_rgba_value(element, mode, theme_color))
+            (element, self._create_rgba_value(element, theme_color, mode))
             for element in self.colors.replacers
         ]
 
@@ -45,8 +45,8 @@ class ColorReplacementGenerator:
         """Get color definition for element, handling defaults if needed"""
         replacer = self.colors.replacers[element]
 
-        if mode not in replacer and replacer["default"]:
+        if mode not in replacer and replacer.get("default"):
             default_element = replacer["default"]
-            return self.colors.replacers[default_element][mode]
+            self.colors.replacers[default_element][mode]
 
         return replacer[mode]
