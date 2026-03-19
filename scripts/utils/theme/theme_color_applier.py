@@ -13,8 +13,9 @@ class ThemeColorApplier:
 
     def apply(self, theme_color: InstallationColor, destination: str, mode: InstallationMode):
         """Apply theme colors to all files in the directory"""
-        replacements = self.color_replacement_generator.convert(mode, theme_color)
-
-        for filename in os.listdir(destination):
-            file_path = os.path.join(destination, filename)
-            replace_keywords(file_path, *replacements)
+        color_replacements = self.color_replacement_generator.generate(theme_color)
+    
+        for root, dirs, files in os.walk(destination):
+            for file in files:
+                file_path = os.path.join(root, file)
+                replace_keywords(file_path, color_replacements)
