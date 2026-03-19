@@ -9,9 +9,6 @@ def replace_keywords(file, *args: tuple[str, str]):
     if not file.lower().endswith(('.css', '.scss', '.svg')):
         return
 
-    with open(file, "r") as read_file:
-        content = read_file.read()
-
     for keyword, replacement in args:
         content = content.replace(keyword, replacement)
 
