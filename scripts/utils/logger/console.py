@@ -69,7 +69,6 @@ class Console(LoggerFactory):
     @staticmethod
     def format(text: str, color: Optional['Color']=None, format_type: Optional['Format']=None):
         """Apply color and formatting to text"""
-        formatted_text = text
 
         if color:
             formatted_text = color.value + formatted_text + Color.NORMAL.value
