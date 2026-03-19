@@ -44,12 +44,13 @@ class Theme(ThemeBase):
     def theme_name(self):
         return self._installer.theme_type
 
-    def __add__(self, other: str) -> "Theme":
+    def __add__(self, other: str) ->'Theme':
         """
         Appends additional styles to the main styles file.
         :param other: The additional styles to append.
         """
-        self._preparation += other
+        with open(self.main_styles, 'a', encoding='utf-8') as f:
+            f.write(other)
         return self
 
     def __mul__(self, other: str) -> "Theme":
