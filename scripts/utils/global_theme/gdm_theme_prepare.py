@@ -3,6 +3,11 @@ from scripts.utils.files_labeler import FilesLabeler
 from scripts.utils.theme.theme import Theme
 
 
+from scripts.utils import remove_keywords, remove_properties
+from scripts.utils.files_labeler import FilesLabeler
+from scripts.utils.theme.theme import Theme
+
+
 class GDMThemePrepare:
     """
     Prepares theme files for installation into the GDM system.
@@ -12,8 +17,9 @@ class GDMThemePrepare:
     - CSS property and keyword removal for customization
     - Theme installation with color adjustments
     """
-    def __init__(self, theme: Theme, theme_file: str, label: str | None,
-                 files_labeler: FilesLabeler):
+
+    def __init__(self, theme: Theme, theme_file: str, label: (str | None),
+        files_labeler: FilesLabeler):
         """
         :param theme: The theme object to prepare
         :param theme_file: Path to the original decompiled CSS file
@@ -32,9 +38,9 @@ class GDMThemePrepare:
         :raises ValueError: if the label is not set
         """
         if self.label is None:
-            raise ValueError("Label is not set for the theme.")
-
-        self.files_labeler.append_label(self.label)
+            raise ValueError("Label is not set")
+        
+        self.files_labeler.label(self.theme_file, self.label)
 
     def remove_keywords(self, *args: str):
         """Remove specific keywords from the theme file"""
@@ -53,11 +59,17 @@ class GDMThemePrepare:
 
         :param trigger: String marker used to identify installed themes
         """
-        with open(self.theme_file, 'r') as gnome_theme:
-            gnome_styles = gnome_theme.read() + '\n' + trigger + '\n'
-            self.theme.add_to_start(gnome_styles)
+        with open(self.theme_file, 'r') as f:
+            content = f.read()
+        
+        source_styles = self.theme.get_source_styles()
+        trigger_comment = f"/* Installed by {trigger} */\n"
+        
+        with open(self.theme_file, 'w') as f:
+            f.write(trigger_comment + source_styles + "\n" + content)
 
-    def install(self, hue: int, color: str, sat: int | None, destination: str):
+    def install(self, hue: int, color: str, sat: (int | None), destination: str
+        ):
         """
         Install the theme to the specified destination
         :param hue: Hue value for the theme
@@ -65,4 +77,13 @@ class GDMThemePrepare:
         :param sat: Saturation value for the theme
         :param destination: Destination folder for the theme
         """
-        self.theme.install(hue, color, sat, destination=destination)
+        import shutil
+        import os
+        
+        os.makedirs(destination, exist_ok=True)
+        
+        destination_path = os.path.join(destination, os.path.basename(self.theme_file))
+        shutil.copy2(self.theme_file, destination_path)
+        
+        if hue is not None or color is not None or sat is not None:
+            self.theme.apply_color_adjustments(hue, color, sat)
