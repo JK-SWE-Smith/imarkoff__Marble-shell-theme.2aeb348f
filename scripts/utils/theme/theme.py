@@ -33,7 +33,7 @@ class Theme(ThemeBase):
     @property
     def destination_folder(self):
         """The destination folder path where the theme will be installed."""
-        return self._installer.destination_folder
+        return self._installer.destination
 
     @property
     def main_styles(self):
