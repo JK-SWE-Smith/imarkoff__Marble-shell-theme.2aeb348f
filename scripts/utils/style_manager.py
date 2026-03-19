@@ -37,4 +37,30 @@ class StyleManager:
         Generate the combined styles file
         by merging all styles from the source location.
         """
-        generate_file(sources_location, temp_folder, self.output_file)
+        if not os.path.exists(sources_location):
+            raise FileNotFoundError(f"The sources location {sources_location} does not exist.")
+    
+        if not os.path.exists(temp_folder):
+            os.makedirs(temp_folder)
+    
+        # Find all style files in sources_location
+        style_extensions = ('.css', '.scss', '.less', '.sass')
+        style_files = []
+    
+        for root, dirs, files in os.walk(sources_location):
+            for file in files:
+                if file.lower().endswith(style_extensions):
+                    style_files.append(os.path.join(root, file))
+    
+        # Sort files to ensure consistent ordering
+        style_files.sort()
+    
+        # Read and combine all style content
+        combined_content = ""
+        for style_file in style_files:
+            with open(style_file, 'r', encoding='utf-8') as f:
+                content = f.read()
+                combined_content += content + '\n'
+    
+        # Write combined content to output file using generate_file utility
+        generate_file(self.output_file, combined_content)
