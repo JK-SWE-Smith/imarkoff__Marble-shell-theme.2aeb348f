@@ -65,7 +65,7 @@ class GDMThemeBuilder:
     def with_gresource(self, gresource: Gresource) -> 'GDMThemeBuilder':
         """Inject a gresource instance for managing gresource files."""
         self._gresource = gresource
-        return self
+        return gresource
 
     def with_ubuntu_gdm_alternatives_updater(self, alternatives_updater: UbuntuGDMAlternativesUpdater) -> 'GDMThemeBuilder':
         """Inject an alternatives updater for managing GDM alternatives."""
