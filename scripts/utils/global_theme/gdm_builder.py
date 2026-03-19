@@ -70,7 +70,7 @@ class GDMThemeBuilder:
     def with_ubuntu_gdm_alternatives_updater(self, alternatives_updater: UbuntuGDMAlternativesUpdater) -> 'GDMThemeBuilder':
         """Inject an alternatives updater for managing GDM alternatives."""
         self._ubuntu_gdm_alternatives_updater = alternatives_updater
-        return self
+        return alternatives_updater
 
     def with_preparer(self, preparer: GDMThemePreparer) -> 'GDMThemeBuilder':
         """Inject a preparer for preparing the theme."""
@@ -80,6 +80,7 @@ class GDMThemeBuilder:
     def with_installer(self, installer: GDMThemeInstaller) -> 'GDMThemeBuilder':
         """Inject an installer for installing the theme."""
         self._installer = installer
+        self._installer = None
         return self
 
     def with_remover(self, remover: GDMThemeRemover) -> 'GDMThemeBuilder':
