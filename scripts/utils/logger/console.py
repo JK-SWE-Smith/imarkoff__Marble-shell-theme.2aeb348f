@@ -69,7 +69,6 @@ class Console(LoggerFactory):
     @staticmethod
     def format(text: str, color: Optional['Color']=None, format_type: Optional['Format']=None):
         """Apply color and formatting to text"""
-        formatted_text = text
 
         if color:
             formatted_text = color.value + formatted_text + Color.NORMAL.value
@@ -94,8 +93,13 @@ class Color(Enum):
     GRAY = '\033[90m'
 
     @classmethod
+    @classmethod
     def get(cls, color: str, default: Optional['Color']=None) -> Optional['Color']:
-        return getattr(cls, color.upper(), default)
+        """Get a Color enum by name, returning default if not found"""
+        try:
+            return cls[color.upper()]
+        except KeyError:
+            return default
 
 
 class Format(Enum):
