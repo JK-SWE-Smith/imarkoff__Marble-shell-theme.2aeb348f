@@ -30,9 +30,8 @@ class GDMThemeRemover:
     def remove(self):
         """Restores the gresource backup and removes the alternatives."""
         self.remover_logger.start_removing()
-
         try:
-            self.gresource.restore()
+            self.gresource.restore_backup()
             self.alternatives_updater.remove()
             self.remover_logger.success_removing()
         except GresourceBackupNotFoundError:
