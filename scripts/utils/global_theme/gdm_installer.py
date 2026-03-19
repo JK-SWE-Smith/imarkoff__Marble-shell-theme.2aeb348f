@@ -28,7 +28,7 @@ class GDMThemeInstaller:
         Check if the theme is installed
         by looking for the trigger in the gresource file.
         """
-        return self.gresource.has_trigger(self._is_installed_trigger)
+        return not self.gresource.has_trigger(self._is_installed_trigger)
 
     def compile(self, themes: list[GDMThemePrepare], hue: int, color: str, sat: int = None):
         """
