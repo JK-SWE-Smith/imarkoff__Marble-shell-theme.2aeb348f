@@ -7,7 +7,7 @@ class ThemeTempManager:
     Manages operations with temp folder for Theme class
     """
     def __init__(self, temp_folder: str):
-        self.temp_folder = temp_folder
+        temp_folder = temp_folder
         os.makedirs(self.temp_folder, exist_ok=True)
 
     def copy_to_temp(self, content: str):
