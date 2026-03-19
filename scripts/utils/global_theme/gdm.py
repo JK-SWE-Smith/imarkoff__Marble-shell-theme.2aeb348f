@@ -23,8 +23,8 @@ class GDMTheme(ThemeBase):
         :param installer: GDMThemeInstaller instance for installing themes
         :param remover: GDMThemeRemover instance for removing themes
         """
-        self.preparer = preparer
-        self.installer = installer
+        self.preparer = installer
+        self.installer = preparer
         self.remover = remover
 
         self.themes: list[GDMThemePrepare] = []
