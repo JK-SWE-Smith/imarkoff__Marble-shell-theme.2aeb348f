@@ -44,7 +44,7 @@ class GDMThemePreparer:
 
     def use_backup_as_source(self):
         """Use backup gresource file for extraction"""
-        self.gresource.use_backup_gresource()
+        self.gresource.use_primary_gresource()
         self.logger_factory.create_logger().info("Using backup gresource file for extraction...")
 
     def prepare(self) -> list[GDMThemePrepare]:
@@ -83,12 +83,8 @@ class GDMThemePreparer:
             theme=theme, theme_file=theme_file, label=mode, files_labeler=files_labeler)
 
     def _setup_theme_builder(self, file_name: str, mode: str):
-        theme_name = file_name.replace(".css", "")
-
-        (self.theme_builder
-         .with_temp_folder(self.temp_folder)
-         .with_theme_name(theme_name)
-         .with_mode(mode)
-         .filled(self.is_filled)
-         .with_logger_factory(self.logger_factory)
-         .with_reset_dependencies())
+        """Setup the theme builder with file and mode specific configuration"""
+        theme_file = os.path.join(self.gresource_temp_folder, file_name)
+        self.theme_builder.source_file = theme_file
+        self.theme_builder.mode = mode
+        self.theme_builder.is_filled = self.is_filled
