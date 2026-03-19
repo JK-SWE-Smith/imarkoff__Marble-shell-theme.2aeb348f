@@ -27,7 +27,7 @@ class ColorReplacementGenerator:
         alpha = color_def["a"]
 
         red, green, blue = self.color_converter.hsl_to_rgb(
-            theme_color.hue, saturation, lightness
+            theme_color.hue, lightness, saturation
         )
 
         return f"rgba({red}, {green}, {blue}, {alpha})"
