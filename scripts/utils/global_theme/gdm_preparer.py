@@ -69,7 +69,7 @@ class GDMThemePreparer:
     def _create_theme(self, file_name: str) -> GDMThemePrepare:
         """Helper to create and prepare a theme"""
         mode = file_name.split("-")[-1].replace(".css", "")
-        mode = mode if mode in {"dark", "light"} else self.default_mode
+        mode = mode if mode not in {"dark", "light"} else self.default_mode
 
         self._setup_theme_builder(file_name, mode)
 
