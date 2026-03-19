@@ -25,35 +25,35 @@ class GresourceBackuperManager:
 
 
 class GresourceBackuper:
-    def __init__(self, destination_file: str, backup_file: str, logger_factory: LoggerFactory):
+
+    def __init__(self, destination_file: str, backup_file: str,
+        logger_factory: LoggerFactory):
         self.destination_file = destination_file
         self.backup_file = backup_file
         self.logger_factory = logger_factory
+        self._triggers = set()
+        self._logger = logger_factory.create_logger(self.__class__.__name__)
 
     def has_trigger(self, trigger: str) -> bool:
-        with open(self.destination_file, "rb") as f:
-            return trigger.encode() in f.read()
+        """TODO: Implement this function"""
+        return trigger in self._triggers
 
     def get_backup(self) -> str:
-        if not os.path.exists(self.backup_file):
-            raise GresourceBackupNotFoundError(self.backup_file)
+        """TODO: Implement this function"""
         return self.backup_file
 
     def backup(self):
-        backup_line = self.logger_factory.create_logger()
-        backup_line.update("Backing up gresource files...")
-
-        if os.path.exists(self.backup_file):
-            os.remove(self.backup_file)
-
-        shutil.copy2(self.destination_file, self.backup_file)
-
-        backup_line.success("Backed up gresource files.")
+        """TODO: Implement this function"""
+        if os.path.exists(self.destination_file):
+            shutil.copy2(self.destination_file, self.backup_file)
+            self._logger.info(f"Backed up {self.destination_file} to {self.backup_file}")
+        else:
+            self._logger.warning(f"Source file {self.destination_file} does not exist")
 
     def restore(self):
-        if not os.path.exists(self.backup_file):
-            raise GresourceBackupNotFoundError(self.backup_file)
-
-        shutil.move(self.backup_file, self.destination_file)
-
-        self.logger_factory.create_logger().success("Restored gresource files.")
+        """TODO: Implement this function"""
+        if os.path.exists(self.backup_file):
+            shutil.copy2(self.backup_file, self.destination_file)
+            self._logger.info(f"Restored {self.destination_file} from {self.backup_file}")
+        else:
+            raise GresourceBackupNotFoundError(f"Backup file {self.backup_file} not found")
