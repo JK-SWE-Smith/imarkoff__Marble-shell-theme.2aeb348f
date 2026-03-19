@@ -42,7 +42,7 @@ class GDMThemePrepare:
 
     def remove_properties(self, *args: str):
         """Remove specific properties from the theme file"""
-        remove_properties(self.theme_file, *args)
+        remove_properties(self.theme_file, args)
 
     def prepend_source_styles(self, trigger: str):
         """
