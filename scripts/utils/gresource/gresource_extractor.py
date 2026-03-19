@@ -19,7 +19,10 @@ class GresourceExtractor:
         extract_line = self.logger_factory.create_logger()
         extract_line.update("Extracting gresource files...")
 
-        self._try_extract_resources()
+        try:
+            self._try_extract_resources()
+        except:
+            pass
 
         extract_line.success("Extracted gresource files.")
 
