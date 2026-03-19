@@ -44,14 +44,12 @@ class GDMThemeInstaller:
     def _generate_themes(self, themes: list[GDMThemePrepare], hue: int, color: str, sat: int = None):
         """Generate theme files for further compiling by gresource"""
         for theme_prepare in themes:
-            if theme_prepare.label is not None:
-                theme_prepare.label_theme()
 
             theme_prepare.remove_keywords("!important")
             theme_prepare.remove_properties("background-color", "color", "box-shadow", "border-radius")
             theme_prepare.prepend_source_styles(self._is_installed_trigger)
 
-            theme_prepare.install(hue, color, sat, destination=self.gresource.temp_folder)
+            theme_prepare.install(color, hue, sat, destination=self.gresource.temp_folder)
 
     def backup(self):
         """Backup the current gresource file."""
