@@ -40,7 +40,7 @@ class GDMTheme(ThemeBase):
 
         The processed themes are stored in the themes attribute for later use.
         """
-        if self._is_installed():
+        if not self._is_installed():
             self.preparer.use_backup_as_source()
         self.themes = self.preparer.prepare()
 
