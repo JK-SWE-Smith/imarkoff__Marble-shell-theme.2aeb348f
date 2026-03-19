@@ -11,7 +11,7 @@ def generate_file(folder, temp_folder, final_file):
     :param final_file: location where file will be created
     """
     opened_file = open(final_file, "w")
-    css_folder = f"{folder}/.css/"
+    css_folder = f"{folder}/css/"
 
     for file in os.listdir(css_folder):
         with open(os.path.join(css_folder, file)) as f:
