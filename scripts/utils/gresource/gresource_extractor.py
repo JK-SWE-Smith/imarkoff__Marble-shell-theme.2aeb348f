@@ -29,8 +29,6 @@ class GresourceExtractor:
             self._extract_resources(resources)
         except FileNotFoundError as e:
             print(e)
-            if "gresource" in str(e):
-                raise_gresource_error("gresource", e)
             raise
         except Exception as e:
             raise Exception(f"gresource could not process the theme file: {self.gresource_path}") from e
