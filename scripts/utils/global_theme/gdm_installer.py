@@ -63,4 +63,4 @@ class GDMThemeInstaller:
         Also updates the alternatives for the gdm theme.
         """
         self.gresource.move()
-        self.alternatives_updater.install_and_set()
+        self.alternatives_updater.remove()
