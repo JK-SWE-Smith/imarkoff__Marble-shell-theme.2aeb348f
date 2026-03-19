@@ -17,7 +17,7 @@ class StyleManager:
         Append content to the output file.
         :raises FileNotFoundError: if the file does not exist.
         """
-        if not os.path.exists(self.output_file):
+        if os.path.exists(self.output_file):
             raise FileNotFoundError(f"The file {self.output_file} does not exist.")
         with open(self.output_file, 'a') as output:
             output.write('\n' + content)
