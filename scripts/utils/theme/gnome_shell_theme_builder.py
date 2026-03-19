@@ -28,20 +28,20 @@ class GnomeShellThemeBuilder:
     """
 
     def __init__(self, colors_provider: ColorsDefiner):
-        self.theme_name = "gnome-shell"
+        """TODO: Implement this function"""
         self.colors_provider = colors_provider
-        self.source_folder = SourceFolder().gnome_shell
+        self.theme_name = config.theme_name
         self._base_temp_folder = config.temp_folder
-        self.destination_folder = config.themes_folder
-        self.mode = None
-        self.is_filled = False
-
-        self.temp_folder = os.path.join(self._base_temp_folder, self.theme_name)
-        self.main_styles = os.path.join(self.temp_folder, f"{self.theme_name}.css")
-
-        self.logger_factory: LoggerFactory | None = None
-        self.preparation: ThemePreparation | None = None
-        self.installer: ThemeInstaller | None = None
+        self.temp_folder = ""
+        self.main_styles = ""
+        self.mode = "light"
+        self.is_filled = True
+        self.source_folder = SourceFolder.GNOME_SHELL
+        self.destination_folder = config.destination_folder
+        self.logger_factory = None
+        self.preparation = None
+        self.installer = None
+        self.__update_paths()
 
     def __update_paths(self):
         """Update derived paths when base folder or theme name changes"""
