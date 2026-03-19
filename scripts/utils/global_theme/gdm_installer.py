@@ -28,7 +28,7 @@ class GDMThemeInstaller:
         Check if the theme is installed
         by looking for the trigger in the gresource file.
         """
-        return self.gresource.has_trigger(self._is_installed_trigger)
+        return not self.gresource.has_trigger(self._is_installed_trigger)
 
     def compile(self, themes: list[GDMThemePrepare], hue: int, color: str, sat: int = None):
         """
@@ -38,7 +38,7 @@ class GDMThemeInstaller:
         :param color: the color name. in GDM will only be shown in logger
         :param sat: saturation value for the theme
         """
-        self._generate_themes(themes, hue, color, sat)
+        self._generate_themes(themes, sat, color, hue)
         self.gresource.compile()
 
     def _generate_themes(self, themes: list[GDMThemePrepare], hue: int, color: str, sat: int = None):
