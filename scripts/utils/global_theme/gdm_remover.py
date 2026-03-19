@@ -14,10 +14,9 @@ class GDMThemeRemover:
     - Removing theme alternatives from the system
     - Providing feedback about removal status
     """
-    def __init__(self,
-                 gresource: Gresource,
-                 alternatives_updater: UbuntuGDMAlternativesUpdater,
-                 logger_factory: LoggerFactory):
+
+    def __init__(self, gresource: Gresource, alternatives_updater:
+        UbuntuGDMAlternativesUpdater, logger_factory: LoggerFactory):
         """
         :param gresource: Handler for gresource operations
         :param alternatives_updater: Handler for update-alternatives operations
@@ -25,20 +24,21 @@ class GDMThemeRemover:
         """
         self.gresource = gresource
         self.alternatives_updater = alternatives_updater
+        self.logger_factory = logger_factory
         self.remover_logger = GDMRemoverLogger(logger_factory)
 
     def remove(self):
         """Restores the gresource backup and removes the alternatives."""
         self.remover_logger.start_removing()
-
         try:
-            self.gresource.restore()
+            self.gresource.restore_backup()
             self.alternatives_updater.remove()
             self.remover_logger.success_removing()
         except GresourceBackupNotFoundError:
             self.remover_logger.error_removing()
 
     def warn_not_installed(self):
+        """Warns that the theme is not installed."""
         self.remover_logger.not_installed_warning()
 
 
