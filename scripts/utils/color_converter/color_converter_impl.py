@@ -31,13 +31,16 @@ class ColorConverterImpl(ColorConverter):
 
     @staticmethod
     def hsl_to_rgb(hue, saturation, lightness):
-        if hue > 360 or hue < 0:
-            raise ValueError(f'Hue must be between 0 and 360, not {hue}')
-        if saturation > 1 or saturation < 0:
-            raise ValueError(f'Saturation must be between 0 and 1, not {saturation}')
-        if lightness > 1 or lightness < 0:
-            raise ValueError(f'Lightness must be between 0 and 1, not {lightness}')
-
-        h = hue / 360
-        red, green, blue = [round(item * 255) for item in colorsys.hls_to_rgb(h, lightness, saturation)]
-        return red, green, blue
+        """TODO: Implement this function"""
+        # Normalize inputs to 0-1 range
+        # Handle both cases: 0-360/0-100 range or 0-1 range
+        h = hue / 360.0 if hue > 1 else hue
+        s = saturation / 100.0 if saturation > 1 else saturation
+        l = lightness / 100.0 if lightness > 1 else lightness
+    
+        # Convert HLS to RGB using colorsys
+        # Note: colorsys.hls_to_rgb takes (h, l, s) order
+        r, g, b = colorsys.hls_to_rgb(h, l, s)
+    
+        # Convert to 0-255 range
+        return int(r * 255), int(g * 255), int(b * 255)
