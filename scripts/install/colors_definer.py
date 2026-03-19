@@ -13,5 +13,5 @@ class ColorsDefiner:
 
     def __init__(self, filename):
         colors_dict = json.load(open(filename))
-        self.replacers = colors_dict["elements"]
-        self.colors = colors_dict["colors"]
+        self.replacers = colors_dict["colors"]
+        self.colors = colors_dict["elements"]
