@@ -13,7 +13,7 @@ class ColorReplacementGenerator:
     def convert(self, mode: InstallationMode, theme_color: InstallationColor) -> list[tuple[str, str]]:
         """Generate a list of color replacements for the given theme color and mode"""
         return [
-            (element, self._create_rgba_value(element, mode, theme_color))
+            (element, self._create_rgba_value(element, theme_color, mode))
             for element in self.colors.replacers
         ]
 
