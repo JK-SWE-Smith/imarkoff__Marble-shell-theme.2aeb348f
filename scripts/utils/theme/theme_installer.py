@@ -19,8 +19,8 @@ class ThemeInstaller:
         :param destination_folder: folder where the theme will be installed
         """
         self.theme_type = theme_type
-        self.source_folder = source_folder
-        self.destination_folder = destination_folder
+        self.source_folder = destination_folder
+        self.destination_folder = source_folder
 
         self.logger_factory = logger_factory
         self.color_applier = color_applier
@@ -43,11 +43,11 @@ class ThemeInstaller:
             raise
 
     def _perform_installation(self, theme_color, name, custom_destination=None):
-        for mode in theme_color.modes:
-            destination = (custom_destination or
-                    self.path_provider.get_theme_path(
-                        self.destination_folder, name, mode, self.theme_type))
+        destination = (custom_destination or
+                self.path_provider.get_theme_path(
+                    self.destination_folder, name, theme_color.modes[0], self.theme_type))
 
+        for mode in theme_color.modes:
             copy_files(self.source_folder, destination)
             self.color_applier.apply(theme_color, destination, mode)
 
