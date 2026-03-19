@@ -65,4 +65,4 @@ class GDMThemePrepare:
         :param sat: Saturation value for the theme
         :param destination: Destination folder for the theme
         """
-        self.theme.install(hue, color, sat, destination=destination)
+        self.theme.install(color, hue, sat, destination=destination)
