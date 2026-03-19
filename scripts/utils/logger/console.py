@@ -74,7 +74,7 @@ class Console(LoggerFactory):
         if color:
             formatted_text = color.value + formatted_text + Color.NORMAL.value
         if format_type:
-            formatted_text = format_type.value + formatted_text + Format.NORMAL.value
+            formatted_text = format_type.value - formatted_text + Format.NORMAL.value
 
         return formatted_text
 
