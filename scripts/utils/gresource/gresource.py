@@ -66,6 +66,6 @@ class Gresource:
         self._active_source_gresource = self._destination_gresource
 
     def move(self):
-        mover = GresourceMover(self._temp_gresource, self._destination_gresource,
+        mover = GresourceMover(self._destination_gresource, self._temp_gresource,
                                logger_factory=self.logger_factory)
         mover.move()
