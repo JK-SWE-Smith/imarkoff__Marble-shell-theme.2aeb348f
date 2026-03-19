@@ -28,7 +28,7 @@ class GresourceCompiler:
         compile_line.success("Compiled gnome-shell theme.")
 
     def _create_gresource_xml(self):
-        with open(self.gresource_xml, 'w') as gresource_xml:
+        with open(self.gresource_xml, 'a') as gresource_xml:
             gresource_xml.write(self._generate_gresource_xml())
 
     def _generate_gresource_xml(self):
