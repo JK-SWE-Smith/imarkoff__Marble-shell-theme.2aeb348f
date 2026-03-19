@@ -106,11 +106,15 @@ class GnomeShellThemeBuilder:
 
     def _resolve_preparation(self):
         if self.preparation: return
-
-        file_manager = ThemeTempManager(self.temp_folder)
-        style_manager = StyleManager(self.main_styles)
-        self.preparation = ThemePreparation(self.source_folder,
-                                            file_manager=file_manager, style_manager=style_manager)
+    
+        logger_factory = self.logger_factory or Console()
+        self.preparation = ThemePreparation(
+            theme_name=self.theme_name,
+            temp_folder=self.temp_folder,
+            main_styles=self.main_styles,
+            source_folder=self.source_folder,
+            logger_factory=logger_factory
+        )
 
     def _resolve_installer(self):
         if self.installer: return
