@@ -73,8 +73,8 @@ class GDMThemeBuilder:
         return self
 
     def with_preparer(self, preparer: GDMThemePreparer) -> 'GDMThemeBuilder':
-        """Inject a preparer for preparing the theme."""
-        self._preparer = preparer
+        import copy
+        self._preparer = copy.copy(preparer)
         return self
 
     def with_installer(self, installer: GDMThemeInstaller) -> 'GDMThemeBuilder':
