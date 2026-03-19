@@ -167,5 +167,4 @@ class GDMThemeBuilder:
         self._remover = GDMThemeRemover(
             gresource=self._gresource,
             alternatives_updater=self._ubuntu_gdm_alternatives_updater,
-            logger_factory=self._logger_factory
         )
