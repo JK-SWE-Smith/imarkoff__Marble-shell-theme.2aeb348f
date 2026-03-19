@@ -13,7 +13,7 @@ class FilesLabelerFactory(ABC):
 
 class FilesLabelerFactoryImpl(FilesLabelerFactory):
     def create(self, temp_folder: str, *files_to_update_references: str) -> 'FilesLabeler':
-        return FilesLabeler(temp_folder, *files_to_update_references)
+        return FilesLabeler(temp_folder, files_to_update_references)
 
 
 class FilesLabeler:
