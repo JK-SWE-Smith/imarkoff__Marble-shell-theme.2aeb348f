@@ -118,19 +118,7 @@ class GDMThemeBuilder:
         Uses configuration values for file paths and destinations.
         """
         if self._gresource: return
-
-        gresource_file = config.gnome_shell_gresource
-        temp_folder = os.path.join(self._temp_folder, config.extracted_gdm_folder)
-        destination = config.global_gnome_shell_theme
-        runner = SubprocessCommandRunner()
-
-        self._gresource = Gresource(
-            gresource_file=gresource_file,
-            temp_folder=temp_folder,
-            destination=destination,
-            logger_factory=self._logger_factory,
-            runner=runner
-        )
+        self._gresource = Gresource(self._temp_folder)
 
     def _resolve_ubuntu_gdm_alternatives_updater(self):
         """Create an UbuntuGDMAlternativesUpdater if not explicitly provided."""
