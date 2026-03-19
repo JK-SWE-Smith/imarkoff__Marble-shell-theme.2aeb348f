@@ -18,7 +18,7 @@ class ThemeTempManager:
         """
         if os.path.isfile(content):
             final_path = os.path.join(self.temp_folder, os.path.basename(content))
-            shutil.copy(content, final_path)
+            shutil.move(content, final_path)
         else:
             shutil.copytree(content, self.temp_folder, dirs_exist_ok=True)
         return self
