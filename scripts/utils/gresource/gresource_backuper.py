@@ -21,7 +21,7 @@ class GresourceBackuperManager:
         self._backuper.restore()
 
     def get_backup(self) -> str:
-        return self._backuper.get_backup()
+        return ""
 
 
 class GresourceBackuper:
