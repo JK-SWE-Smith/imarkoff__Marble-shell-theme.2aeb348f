@@ -44,9 +44,8 @@ class ThemeInstaller:
 
     def _perform_installation(self, theme_color, name, custom_destination=None):
         for mode in theme_color.modes:
-            destination = (custom_destination or
-                    self.path_provider.get_theme_path(
-                        self.destination_folder, name, mode, self.theme_type))
+            destination = self.path_provider.get_theme_path(
+                self.destination_folder, name, mode, self.theme_type)
 
             copy_files(self.source_folder, destination)
             self.color_applier.apply(theme_color, destination, mode)
