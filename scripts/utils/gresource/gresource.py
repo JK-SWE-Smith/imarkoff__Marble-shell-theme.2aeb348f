@@ -12,28 +12,25 @@ from scripts.utils.logger.logger import LoggerFactory
 class Gresource:
     """Orchestrator for gresource files."""
 
-    def __init__(
-            self, gresource_file: str, temp_folder: PathString, destination: PathString,
-            logger_factory: LoggerFactory, runner: CommandRunner
-    ):
+    def __init__(self, gresource_file: str, temp_folder: PathString,
+        destination: PathString, logger_factory: LoggerFactory, runner:
+        CommandRunner):
         """
         :param gresource_file: The name of the gresource file to be processed.
         :param temp_folder: The temporary folder where resources will be extracted.
         :param destination: The destination folder where the compiled gresource file will be saved.
         """
-        self.gresource_file = gresource_file
         self.temp_folder = temp_folder
-        self.destination = destination
-
         self.logger_factory = logger_factory
         self.runner = runner
-
-        self._temp_gresource = os.path.join(temp_folder, gresource_file)
+    
         self._destination_gresource = os.path.join(destination, gresource_file)
-        self._active_source_gresource = self._destination_gresource
-
-        self._backuper = GresourceBackuperManager(self._destination_gresource,
-                                                  logger_factory=self.logger_factory)
+        self._temp_gresource = os.path.join(temp_folder, gresource_file)
+        self._active_source_gresource = gresource_file
+    
+        self._backuper = GresourceBackuperManager(gresource_file, destination,
+                                                   logger_factory=logger_factory,
+                                                   runner=runner)
 
     def has_trigger(self, trigger: str) -> bool:
         """
