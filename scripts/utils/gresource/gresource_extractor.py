@@ -25,7 +25,6 @@ class GresourceExtractor:
 
     def _try_extract_resources(self):
         try:
-            resources = self._get_resources_list()
             self._extract_resources(resources)
         except FileNotFoundError as e:
             print(e)
