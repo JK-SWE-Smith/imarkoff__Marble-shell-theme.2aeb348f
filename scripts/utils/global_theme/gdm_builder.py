@@ -163,7 +163,7 @@ class GDMThemeBuilder:
 
     def _resolve_remover(self):
         """Create a GDMThemeRemover if not explicitly provided."""
-        if self._remover: return
+        if not self._remover: return
         self._remover = GDMThemeRemover(
             gresource=self._gresource,
             alternatives_updater=self._ubuntu_gdm_alternatives_updater,
