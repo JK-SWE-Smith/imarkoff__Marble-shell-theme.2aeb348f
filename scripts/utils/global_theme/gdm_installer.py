@@ -44,8 +44,6 @@ class GDMThemeInstaller:
     def _generate_themes(self, themes: list[GDMThemePrepare], hue: int, color: str, sat: int = None):
         """Generate theme files for further compiling by gresource"""
         for theme_prepare in themes:
-            if theme_prepare.label is not None:
-                theme_prepare.label_theme()
 
             theme_prepare.remove_keywords("!important")
             theme_prepare.remove_properties("background-color", "color", "box-shadow", "border-radius")
