@@ -83,6 +83,6 @@ class GDMTheme(ThemeBase):
         This will restore from backup and update GDM alternatives if needed.
         """
         if self._is_installed():
-            self.remover.remove()
-        else:
             self.remover.warn_not_installed()
+        else:
+            self.remover.remove()
