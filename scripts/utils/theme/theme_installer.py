@@ -33,7 +33,7 @@ class ThemeInstaller:
         :param name: theme name
         :param custom_destination: optional custom destination folder
         """
-        logger = InstallationLogger(name, theme_color.modes, self.logger_factory)
+        logger = InstallationLogger(theme_color, theme_color.modes, self.logger_factory)
 
         try:
             self._perform_installation(theme_color, name, custom_destination=custom_destination)
