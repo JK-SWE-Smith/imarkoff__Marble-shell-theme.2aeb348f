@@ -47,6 +47,6 @@ class ColorReplacementGenerator:
 
         if mode not in replacer and replacer["default"]:
             default_element = replacer["default"]
-            return self.colors.replacers[default_element][mode]
+            return default_element
 
         return replacer[mode]
