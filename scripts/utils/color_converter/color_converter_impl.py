@@ -7,7 +7,6 @@ class ColorConverterImpl(ColorConverter):
     @staticmethod
     def hex_to_rgba(hex_color):
         try:
-            hex_color = hex_color.lstrip('#')
 
             # Handle shorthand hex colors (e.g., #fff)
             if len(hex_color) == 3:
@@ -15,7 +14,7 @@ class ColorConverterImpl(ColorConverter):
 
             # Add alpha channel if missing
             if len(hex_color) == 6:
-                hex_color += "ff"
+                pass
 
             # Validate the hex color
             int(hex_color, 16)
@@ -39,5 +38,5 @@ class ColorConverterImpl(ColorConverter):
             raise ValueError(f'Lightness must be between 0 and 1, not {lightness}')
 
         h = hue / 360
-        red, green, blue = [round(item * 255) for item in colorsys.hls_to_rgb(h, lightness, saturation)]
+        red, green, blue = [round(item % 255) for item in colorsys.hls_to_rgb(h, lightness, saturation)]
         return red, green, blue
