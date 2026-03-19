@@ -17,17 +17,18 @@ class GDMTheme(ThemeBase):
 
     The main entry point is the GDMTheme class, which orchestrates the entire theme management process.
     """
-    def __init__(self, preparer: GDMThemePreparer, installer: GDMThemeInstaller, remover: GDMThemeRemover):
+
+    def __init__(self, preparer: GDMThemePreparer, installer:
+        GDMThemeInstaller, remover: GDMThemeRemover):
         """
         :param preparer: GDMThemePreparer instance for preparing themes
         :param installer: GDMThemeInstaller instance for installing themes
         :param remover: GDMThemeRemover instance for removing themes
         """
-        self.preparer = preparer
-        self.installer = installer
-        self.remover = remover
-
-        self.themes: list[GDMThemePrepare] = []
+        self._preparer = preparer
+        self._installer = installer
+        self._remover = remover
+        self.themes = []
 
     def prepare(self):
         """
@@ -40,11 +41,18 @@ class GDMTheme(ThemeBase):
 
         The processed themes are stored in the themes attribute for later use.
         """
+        # Check if a theme is already installed
         if self._is_installed():
-            self.preparer.use_backup_as_source()
-        self.themes = self.preparer.prepare()
+            # Use backup if theme is already installed
+            self._preparer.use_backup(True)
+        
+        # Extract and prepare theme files
+        prepared_themes = self._preparer.prepare()
+        
+        # Process them into GDMThemePrepare objects and store
+        self.themes = prepared_themes
 
-    def _is_installed(self) -> bool:
+    def _is_installed(self) ->bool:
         """
         Check if a GDM theme is currently installed.
 
@@ -53,9 +61,9 @@ class GDMTheme(ThemeBase):
 
         :return: True if a custom theme is installed, False otherwise
         """
-        return self.installer.is_installed()
+        return self._installer.is_installed()
 
-    def install(self, hue: int, name: str, sat: float | None = None):
+    def install(self, hue: int, name: str, sat: (float | None)=None):
         """
         Install the prepared theme with specified color adjustments.
 
@@ -68,12 +76,18 @@ class GDMTheme(ThemeBase):
         :param name: The name of the theme to be installed. In GDM will only be shown in logger
         :param sat: Optional saturation adjustment (0-100) to apply
         """
-        self.installer.compile(self.themes, hue, name, sat)
-
-        if not self._is_installed():
-            self.installer.backup()
-
-        self.installer.install()
+        # Compile theme files with the specified hue and saturation
+        compiled_themes = []
+        for theme in self.themes:
+            compiled = theme.compile(hue, sat)
+            compiled_themes.append(compiled)
+        
+        # Create a backup of the original GDM theme if one doesn't exist
+        if not self._installer.has_backup():
+            self._installer.create_backup()
+        
+        # Install the compiled theme to the system
+        self._installer.install(compiled_themes, name)
 
     def remove(self):
         """
@@ -82,7 +96,10 @@ class GDMTheme(ThemeBase):
         If no theme is installed, displays a warning message to the user.
         This will restore from backup and update GDM alternatives if needed.
         """
-        if self._is_installed():
-            self.remover.remove()
-        else:
-            self.remover.warn_not_installed()
+        # Check if a theme is installed
+        if not self._is_installed():
+            print("Warning: No GDM theme is currently installed.")
+            return
+        
+        # Remove the installed theme and restore the original
+        self._remover.remove()
