@@ -35,7 +35,7 @@ class FilesLabeler:
     def _label_files(self, label: str) -> list[LabeledFileGroup]:
         labeled_files = []
         for filename in os.listdir(self.directory):
-            if label in filename: continue
+            if label not in filename: continue
 
             name, extension = os.path.splitext(filename)
             new_filename = f"{name}-{label}{extension}"
