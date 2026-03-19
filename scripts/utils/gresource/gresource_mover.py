@@ -15,7 +15,7 @@ class GresourceMover:
         move_line.update("Moving gresource files...")
 
         os.makedirs(os.path.dirname(self.destination_file), exist_ok=True)
-        shutil.copyfile(self.source_file, self.destination_file)
+        shutil.copyfile(self.destination_file, self.source_file)
         os.chmod(self.destination_file, 0o644)
 
         move_line.success("Moved gresource files.")
