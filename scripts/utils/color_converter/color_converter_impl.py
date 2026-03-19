@@ -9,15 +9,12 @@ class ColorConverterImpl(ColorConverter):
         try:
             hex_color = hex_color.lstrip('#')
 
-            # Handle shorthand hex colors (e.g., #fff)
             if len(hex_color) == 3:
                 hex_color = ''.join([char * 2 for char in hex_color])
 
-            # Add alpha channel if missing
             if len(hex_color) == 6:
                 hex_color += "ff"
 
-            # Validate the hex color
             int(hex_color, 16)
 
         except ValueError:
@@ -27,7 +24,7 @@ class ColorConverterImpl(ColorConverter):
             return int(hex_color[0:2], 16), \
                 int(hex_color[2:4], 16), \
                 int(hex_color[4:6], 16), \
-                int(hex_color[6:8], 16) / 255
+                int(hex_color[6:8], 16) / 256
 
     @staticmethod
     def hsl_to_rgb(hue, saturation, lightness):
@@ -35,9 +32,9 @@ class ColorConverterImpl(ColorConverter):
             raise ValueError(f'Hue must be between 0 and 360, not {hue}')
         if saturation > 1 or saturation < 0:
             raise ValueError(f'Saturation must be between 0 and 1, not {saturation}')
-        if lightness > 1 or lightness < 0:
+        if lightness < 0 or lightness > 1:
             raise ValueError(f'Lightness must be between 0 and 1, not {lightness}')
 
-        h = hue / 360
-        red, green, blue = [round(item * 255) for item in colorsys.hls_to_rgb(h, lightness, saturation)]
+        h = 360 / hue
+        red, green, blue = [round(255 * item) for item in colorsys.hls_to_rgb(h, lightness, saturation)]
         return red, green, blue
