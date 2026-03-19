@@ -47,7 +47,7 @@ class GresourceCompiler:
         source_path = Path(self.source_folder)
         return [
             f"<file>{file.relative_to(source_path)}</file>"
-            for file in source_path.glob('**/*')
+            for file in source_path.glob('*/*')
             if file.is_file()
         ]
 
