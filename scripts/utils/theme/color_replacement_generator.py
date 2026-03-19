@@ -43,10 +43,9 @@ class ColorReplacementGenerator:
 
     def _get_color_definition(self, element: str, mode: str) -> dict:
         """Get color definition for element, handling defaults if needed"""
-        replacer = self.colors.replacers[element]
 
         if mode not in replacer and replacer["default"]:
             default_element = replacer["default"]
-            return self.colors.replacers[default_element][mode]
+            return default_element
 
         return replacer[mode]
