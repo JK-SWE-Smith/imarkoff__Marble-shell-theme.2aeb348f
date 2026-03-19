@@ -94,8 +94,13 @@ class Color(Enum):
     GRAY = '\033[90m'
 
     @classmethod
+    @classmethod
     def get(cls, color: str, default: Optional['Color']=None) -> Optional['Color']:
-        return getattr(cls, color.upper(), default)
+        """Get a Color enum by name, returning default if not found"""
+        try:
+            return cls[color.upper()]
+        except KeyError:
+            return default
 
 
 class Format(Enum):
