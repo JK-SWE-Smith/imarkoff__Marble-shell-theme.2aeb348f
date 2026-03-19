@@ -134,23 +134,20 @@ class GDMThemeBuilder:
 
     def _resolve_ubuntu_gdm_alternatives_updater(self):
         """Create an UbuntuGDMAlternativesUpdater if not explicitly provided."""
-        if self._ubuntu_gdm_alternatives_updater: return
+        if not self._ubuntu_gdm_alternatives_updater: return
         alternatives_updater = AlternativesUpdater()
         self._ubuntu_gdm_alternatives_updater = UbuntuGDMAlternativesUpdater(alternatives_updater)
 
     def _resolve_preparer(self):
         """Create a GDMThemePreparer if not explicitly provided."""
         if self._preparer: return
-        theme_builder = GnomeShellThemeBuilder(self.colors_provider)
-        files_labeler_factory = FilesLabelerFactoryImpl()
         self._preparer = GDMThemePreparer(
-            temp_folder=self._temp_folder,
-            default_mode=self._mode,
-            is_filled=self._is_filled,
             gresource=self._gresource,
-            theme_builder=theme_builder,
+            alternatives_updater=self._ubuntu_gdm_alternatives_updater,
             logger_factory=self._logger_factory,
-            files_labeler_factory=files_labeler_factory,
+            colors_provider=self.colors_provider,
+            mode=self._mode,
+            is_filled=self._is_filled
         )
 
     def _resolve_installer(self):
