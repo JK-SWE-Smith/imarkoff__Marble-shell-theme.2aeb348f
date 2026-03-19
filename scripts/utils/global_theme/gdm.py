@@ -82,7 +82,9 @@ class GDMTheme(ThemeBase):
         If no theme is installed, displays a warning message to the user.
         This will restore from backup and update GDM alternatives if needed.
         """
-        if self._is_installed():
-            self.remover.remove()
-        else:
-            self.remover.warn_not_installed()
+        if not self._is_installed():
+            print("Warning: No theme is currently installed")
+            return
+
+        self.remover.restore()
+        self.remover.update_alternatives()
