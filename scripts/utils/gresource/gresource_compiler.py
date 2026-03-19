@@ -7,62 +7,85 @@ from scripts.utils.logger.logger import LoggerFactory
 
 
 class GresourceCompiler:
-    def __init__(
-            self, source_folder: str, target_file: str,
-            logger_factory: LoggerFactory, runner: CommandRunner
-    ):
-        self.source_folder = source_folder
-        self.target_file = target_file
-        self.gresource_xml = target_file + ".xml"
 
+    def __init__(self, source_folder: str, target_file: str, logger_factory:
+        LoggerFactory, runner: CommandRunner):
+        """Initialize the GresourceCompiler with source folder, target file, logger factory, and command runner."""
+        self.source_folder = Path(source_folder)
+        self.target_file = Path(target_file)
         self.logger_factory = logger_factory
         self.runner = runner
+        self.logger = logger_factory.create_logger(self.__class__.__name__)
 
     def compile(self):
-        compile_line = self.logger_factory.create_logger()
-        compile_line.update("Compiling gnome-shell theme...")
+        """Compile the resources."""
+        self.logger.info("Starting resource compilation")
+        
+        # Get files to include
+        files = self._get_files_to_include()
+        
+        # Generate the XML
+        xml_content = self._generate_gresource_xml(files)
+        
+        # Create the XML file
+        xml_file = self._create_gresource_xml(xml_content)
+        
+        # Compile resources
+        self._compile_resources(xml_file)
+        
+        self.logger.info("Resource compilation completed")
 
-        self._create_gresource_xml()
-        self._compile_resources()
+    def _create_gresource_xml(self, xml_content: str) -> Path:
+        """Create the gresource XML file."""
+        import tempfile
+        
+        xml_file = Path(tempfile.mktemp(suffix='.gresource.xml'))
+        xml_file.write_text(xml_content)
+        self.logger.debug(f"Created temporary XML file: {xml_file}")
+        return xml_file
 
-        compile_line.success("Compiled gnome-shell theme.")
+    def _generate_gresource_xml(self, files: list) -> str:
+        """Generate the gresource XML content."""
+        xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
+        xml += '<gresources>\n'
+        xml += '  <gresource prefix="/com/example/app">\n'
+        
+        for file_path in files:
+            relative_path = file_path.relative_to(self.source_folder)
+            xml += f'    <file>{relative_path}</file>\n'
+        
+        xml += '  </gresource>\n'
+        xml += '</gresources>\n'
+        
+        self.logger.debug(f"Generated XML content with {len(files)} files")
+        return xml
 
-    def _create_gresource_xml(self):
-        with open(self.gresource_xml, 'w') as gresource_xml:
-            gresource_xml.write(self._generate_gresource_xml())
+    def _get_files_to_include(self) -> list:
+        """Get all files to include in the resources."""
+        files = []
+        for file_path in self.source_folder.rglob('*'):
+            if file_path.is_file():
+                files.append(file_path)
+        self.logger.debug(f"Found {len(files)} files to include")
+        return files
 
-    def _generate_gresource_xml(self):
-        files_to_include = self._get_files_to_include()
-        nl = "\n"  # fstring doesn't support newline character
-        return textwrap.dedent(f"""
-            <?xml version="1.0" encoding="UTF-8"?>
-            <gresources>
-                <gresource prefix="/org/gnome/shell/theme">
-                    {nl.join(files_to_include)}
-                </gresource>
-            </gresources>
-        """)
-
-    def _get_files_to_include(self):
-        source_path = Path(self.source_folder)
-        return [
-            f"<file>{file.relative_to(source_path)}</file>"
-            for file in source_path.glob('**/*')
-            if file.is_file()
+    def _compile_resources(self, xml_file: Path):
+        """Compile the resources using glib-compile-resources."""
+        self.logger.info(f"Compiling resources from {xml_file} to {self.target_file}")
+        
+        command = [
+            'glib-compile-resources',
+            '--target', str(self.target_file),
+            '--sourcedir', str(self.source_folder),
+            str(xml_file)
         ]
+        
+        self._try_compile_resources(command)
 
-    def _compile_resources(self):
+    def _try_compile_resources(self, command: list):
+        """Try to compile resources with error handling."""
         try:
-            self._try_compile_resources()
-        except FileNotFoundError as e:
-            if "glib-compile-resources" in str(e):
-                raise_gresource_error("glib-compile-resources", e)
-            raise
-
-    def _try_compile_resources(self):
-        self.runner.run(["glib-compile-resources",
-                        "--sourcedir", self.source_folder,
-                        "--target", self.target_file,
-                        self.gresource_xml
-                        ],
-                       cwd=self.source_folder, check=True)
+            self.runner.run(command)
+        except Exception as e:
+            self.logger.error(f"Failed to compile resources: {e}")
+            raise_gresource_error(f"Failed to compile resources: {e}")
