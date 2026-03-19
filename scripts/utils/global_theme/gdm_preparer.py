@@ -56,14 +56,14 @@ class GDMThemePreparer:
         return self._find_themes()
 
     def _find_themes(self) -> list[GDMThemePrepare]:
-        extracted_files = os.listdir(self.gresource_temp_folder)
-        allowed_css = {"gnome-shell-dark.css", "gnome-shell-light.css", "gnome-shell.css"}
-
-        themes = [
-            self._create_theme(file_name)
-            for file_name in extracted_files
-            if file_name in allowed_css
-        ]
+        """Find and prepare all GDM themes from extracted files"""
+        themes = []
+    
+        for file_name in os.listdir(self.gresource_temp_folder):
+            if file_name.endswith(".css"):
+                theme = self._create_theme(file_name)
+                themes.append(theme)
+    
         return themes
 
     def _create_theme(self, file_name: str) -> GDMThemePrepare:
