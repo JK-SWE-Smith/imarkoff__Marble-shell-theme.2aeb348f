@@ -52,12 +52,21 @@ class Theme(ThemeBase):
         self._preparation += other
         return self
 
-    def __mul__(self, other: str) -> "Theme":
+    def __mul__(self, other: str) ->'Theme':
         """
         Adds a file to the theme, copying it to the temporary folder.
         :param other: The path of the file or folder to add.
         """
-        self._preparation *= other
+        import shutil
+        import os
+
+        dest = os.path.join(self.temp_folder, os.path.basename(other))
+
+        if os.path.isdir(other):
+            shutil.copytree(other, dest)
+        else:
+            shutil.copy2(other, dest)
+
         return self
 
     def add_to_start(self, content) -> "Theme":
