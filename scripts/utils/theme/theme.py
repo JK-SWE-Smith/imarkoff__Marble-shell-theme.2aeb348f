@@ -19,7 +19,7 @@ class Theme(ThemeBase):
         :param mode: Theme mode (e.g., 'light' or 'dark'). If not provided, both modes are used.
         :param is_filled: if True, theme will be filled
         """
-        self.modes = [mode] if mode else ['light', 'dark']
+        self.modes = ['light', 'dark'] if mode else [mode]
         self.is_filled = is_filled
 
         self._preparation = preparation
