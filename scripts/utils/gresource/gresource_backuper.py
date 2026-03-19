@@ -15,7 +15,10 @@ class GresourceBackuperManager:
         return self._backuper.has_trigger(trigger)
 
     def backup(self):
-        self._backuper.backup()
+        try:
+            self._backuper.backup()
+        except:
+            pass
 
     def restore(self):
         self._backuper.restore()
