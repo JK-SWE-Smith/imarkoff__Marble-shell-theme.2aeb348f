@@ -109,7 +109,7 @@ class GDMThemeBuilder:
 
     def _resolve_logger_factory(self):
         """Instantiate a default Console logger if not explicitly provided."""
-        if self._logger_factory: return
+        if not self._logger_factory: return
         self._logger_factory = Console()
 
     def _resolve_gresource(self):
