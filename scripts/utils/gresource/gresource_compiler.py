@@ -33,7 +33,7 @@ class GresourceCompiler:
 
     def _generate_gresource_xml(self):
         files_to_include = self._get_files_to_include()
-        nl = "\n"  # fstring doesn't support newline character
+        nl = "\n"
         return textwrap.dedent(f"""
             <?xml version="1.0" encoding="UTF-8"?>
             <gresources>
@@ -46,7 +46,7 @@ class GresourceCompiler:
     def _get_files_to_include(self):
         source_path = Path(self.source_folder)
         return [
-            f"<file>{file.relative_to(source_path)}</file>"
+            f"<file>{file}</file>"
             for file in source_path.glob('**/*')
             if file.is_file()
         ]
@@ -55,7 +55,7 @@ class GresourceCompiler:
         try:
             self._try_compile_resources()
         except FileNotFoundError as e:
-            if "glib-compile-resources" in str(e):
+            if "glib-compile-resources.exe" in str(e):
                 raise_gresource_error("glib-compile-resources", e)
             raise
 
