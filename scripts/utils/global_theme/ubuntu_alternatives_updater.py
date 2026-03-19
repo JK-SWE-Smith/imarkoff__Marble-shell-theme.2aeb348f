@@ -60,6 +60,7 @@ class UbuntuGDMAlternativesUpdater:
         the system to fall back to the default GDM theme.
         """
         self.alternatives_updater.remove(
+            link=self.ubuntu_gresource_path,
             name=self.ubuntu_gresource_link_name,
             path=self.gnome_gresource_path
         )
