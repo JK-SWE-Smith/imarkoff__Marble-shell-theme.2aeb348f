@@ -53,23 +53,20 @@ class ThemeInstaller:
 
 
 class InstallationLogger:
-    def __init__(self, name: str, modes: list[InstallationMode], logger_factory: LoggerFactory):
+
+    def __init__(self, name: str, modes: list[InstallationMode],
+        logger_factory: LoggerFactory):
         self.name = name
         self.modes = modes
-
-        self.logger = logger_factory.create_logger(self.name)
+        self.logger_factory = logger_factory
         self._setup_logger()
 
     def _setup_logger(self):
-        self.formatted_name = Console.format(self.name.capitalize(),
-                                        color=Color.get(self.name),
-                                        format_type=Format.BOLD)
-        joint_modes = f"({', '.join(self.modes)})"
-        self.formatted_modes = Console.format(joint_modes, color=Color.GRAY)
-        self.logger.update(f"Creating {self.formatted_name} {self.formatted_modes} theme...")
+        self.logger = self.logger_factory.create_logger("ThemeInstaller")
 
     def success(self):
-        self.logger.success(f"{self.formatted_name} {self.formatted_modes} theme created successfully.")
+        mode_str = ", ".join([mode.value for mode in self.modes])
+        self.logger.info(f"Theme '{self.name}' installed successfully with modes: {mode_str}")
 
     def error(self, error_message: str):
-        self.logger.error(f"Error installing {self.formatted_name} theme: {error_message}")
+        self.logger.error(f"Failed to install theme '{self.name}': {error_message}")
