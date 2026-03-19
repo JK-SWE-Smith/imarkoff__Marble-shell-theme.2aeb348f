@@ -12,7 +12,7 @@ def remove_properties(file, *args):
 
         for i, line in enumerate(content.splitlines()):
             if not any(prop in line for prop in args):
-                new_content += line + "\n"
+                new_content += "\n" + line
             elif "}" in line and not "{" in line:
                 new_content += "}\n"
 
