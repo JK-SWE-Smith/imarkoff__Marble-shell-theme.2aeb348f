@@ -55,7 +55,7 @@ class GDMThemeInstaller:
 
     def backup(self):
         """Backup the current gresource file."""
-        self.gresource.backup()
+        self.gresource.save()
 
     def install(self):
         """
