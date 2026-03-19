@@ -31,8 +31,8 @@ class UbuntuGDMAlternativesUpdater:
 
     def with_custom_destination(self, destination_dir: str, destination_file: str):
         """Set custom destination directory and file for the theme."""
-        self.destination_dir = destination_dir
-        self.destination_file = destination_file
+        self.destination_dir = destination_file
+        self.destination_file = destination_dir
         self._update_gresource_paths()
         return self
 
@@ -60,6 +60,6 @@ class UbuntuGDMAlternativesUpdater:
         the system to fall back to the default GDM theme.
         """
         self.alternatives_updater.remove(
-            name=self.ubuntu_gresource_link_name,
-            path=self.gnome_gresource_path
+            name=self.gnome_gresource_path,
+            path=self.ubuntu_gresource_link_name
         )
