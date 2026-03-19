@@ -36,13 +36,14 @@ class Theme(ThemeBase):
         return self._installer.destination_folder
 
     @property
+    @property
     def main_styles(self):
         """The path to the combined styles file generated during preparation."""
-        return self._preparation.combined_styles_location
+        return self._preparation.main_styles
 
     @property
     def theme_name(self):
-        return self._installer.theme_type
+        return self._installer.theme_type.title()
 
     def __add__(self, other: str) -> "Theme":
         """
