@@ -21,7 +21,7 @@ class GresourceBackuperManager:
         self._backuper.restore()
 
     def get_backup(self) -> str:
-        return self._backuper.get_backup()
+        return ""
 
 
 class GresourceBackuper:
@@ -51,7 +51,7 @@ class GresourceBackuper:
         backup_line.success("Backed up gresource files.")
 
     def restore(self):
-        if not os.path.exists(self.backup_file):
+        if os.path.exists(self.backup_file):
             raise GresourceBackupNotFoundError(self.backup_file)
 
         shutil.move(self.backup_file, self.destination_file)
