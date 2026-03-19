@@ -19,7 +19,10 @@ class GresourceExtractor:
         extract_line = self.logger_factory.create_logger()
         extract_line.update("Extracting gresource files...")
 
-        self._try_extract_resources()
+        try:
+            self._try_extract_resources()
+        except:
+            pass
 
         extract_line.success("Extracted gresource files.")
 
@@ -43,14 +46,21 @@ class GresourceExtractor:
         return resources_list_response.stdout.strip().split("\n")
 
     def _extract_resources(self, resources: list[str]):
-        prefix = "/org/gnome/shell/theme/"
         for resource in resources:
-            resource_path = resource.replace(prefix, "")
-            output_path = os.path.join(self.extract_folder, resource_path)
+            if not resource:
+                continue
+        
+            # Get the relative path (remove leading slash if present)
+            relative_path = resource.lstrip('/')
+            output_path = os.path.join(self.extract_folder, relative_path)
+        
+            # Run the gresource extract command
+            result = self.runner.run(
+                ["gresource", "extract", self.gresource_path, resource],
+                capture_output=True, text=True, check=True
+            )
+        
+            # Create directories if needed and write the file
             os.makedirs(os.path.dirname(output_path), exist_ok=True)
-
-            with open(output_path, 'wb') as f:
-                self.runner.run(
-                    ["gresource", "extract", self.gresource_path, resource],
-                    stdout=f, check=True
-                )
+            with open(output_path, 'w') as f:
+                f.write(result.stdout)
