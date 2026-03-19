@@ -39,8 +39,6 @@ class FilesLabeler:
 
             name, extension = os.path.splitext(filename)
             new_filename = f"{name}-{label}{extension}"
-
-            old_filepath = os.path.join(self.directory, filename)
             new_filepath = os.path.join(self.directory, new_filename)
             os.rename(old_filepath, new_filepath)
 
