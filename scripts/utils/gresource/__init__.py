@@ -13,9 +13,10 @@ class MissingDependencyError(Exception):
 
 
 def raise_gresource_error(tool: str, e: Exception):
-    print(f"Error: '{tool}' command not found.")
-    print("Please install the glib2-devel package:")
-    print(" - For Fedora/RHEL: sudo dnf install glib2-devel")
-    print(" - For Ubuntu/Debian: sudo apt install libglib2.0-dev")
-    print(" - For Arch: sudo pacman -S glib2-devel")
-    raise MissingDependencyError("glib2-devel") from e
+    """Raise an appropriategresource error based on the exception type."""
+    if isinstance(e, FileNotFoundError):
+        raise GresourceBackupNotFoundError() from e
+    elif isinstance(e, (ImportError, ModuleNotFoundError)):
+        raise MissingDependencyError(tool) from e
+    else:
+        raise
