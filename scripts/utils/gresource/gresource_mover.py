@@ -5,17 +5,21 @@ from scripts.utils.logger.logger import LoggerFactory
 
 
 class GresourceMover:
-    def __init__(self, source_file: str, destination_file: str, logger_factory: LoggerFactory):
+
+    def __init__(self, source_file: str, destination_file: str,
+        logger_factory: LoggerFactory):
+        """TODO: Implement this function"""
         self.source_file = source_file
         self.destination_file = destination_file
         self.logger_factory = logger_factory
+        self.logger = logger_factory.get_logger(__name__)
 
     def move(self):
-        move_line = self.logger_factory.create_logger()
-        move_line.update("Moving gresource files...")
-
-        os.makedirs(os.path.dirname(self.destination_file), exist_ok=True)
-        shutil.copyfile(self.source_file, self.destination_file)
-        os.chmod(self.destination_file, 0o644)
-
-        move_line.success("Moved gresource files.")
+        """TODO: Implement this function"""
+        destination_dir = os.path.dirname(self.destination_file)
+        if destination_dir and not os.path.exists(destination_dir):
+            os.makedirs(destination_dir, exist_ok=True)
+        
+        self.logger.info(f"Moving file from {self.source_file} to {self.destination_file}")
+        shutil.move(self.source_file, self.destination_file)
+        self.logger.info(f"Successfully moved file to {self.destination_file}")
