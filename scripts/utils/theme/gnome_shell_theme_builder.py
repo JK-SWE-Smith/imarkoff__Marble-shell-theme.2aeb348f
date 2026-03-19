@@ -115,14 +115,15 @@ class GnomeShellThemeBuilder:
     def _resolve_installer(self):
         if self.installer: return
 
+        console = Console()
+        logger = self.logger_factory.create_logger(console) if self.logger_factory else None
         color_converter = ColorConverterImpl()
-        color_replacement_generator = ColorReplacementGenerator(
-            colors_provider=self.colors_provider,
-            color_converter=color_converter)
-        color_applier = ThemeColorApplier(color_replacement_generator=color_replacement_generator)
-        logger_factory = self.logger_factory or Console()
-        path_provider = ThemePathProvider()
-        self.installer = ThemeInstaller(self.theme_name, self.temp_folder, self.destination_folder,
-                                        logger_factory=logger_factory,
-                                        color_applier=color_applier,
-                                        path_provider=path_provider)
+        path_provider = ThemePathProvider(self.theme_name, self.destination_folder)
+        style_manager = StyleManager(self.main_styles)
+    
+        self.installer = ThemeInstaller(
+            path_provider=path_provider,
+            style_manager=style_manager,
+            color_converter=color_converter,
+            logger=logger
+        )
