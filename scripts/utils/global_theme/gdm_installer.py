@@ -23,12 +23,13 @@ class GDMThemeInstaller:
 
         self._is_installed_trigger = "\n/* Marble theme */\n"
 
-    def is_installed(self) -> bool:
+    def is_installed(self) ->bool:
         """
         Check if the theme is installed
         by looking for the trigger in the gresource file.
         """
-        return self.gresource.has_trigger(self._is_installed_trigger)
+        gresource_data = self.gresource.get_data()
+        return self._is_installed_trigger in gresource_data
 
     def compile(self, themes: list[GDMThemePrepare], hue: int, color: str, sat: int = None):
         """
@@ -43,15 +44,6 @@ class GDMThemeInstaller:
 
     def _generate_themes(self, themes: list[GDMThemePrepare], hue: int, color: str, sat: int = None):
         """Generate theme files for further compiling by gresource"""
-        for theme_prepare in themes:
-            if theme_prepare.label is not None:
-                theme_prepare.label_theme()
-
-            theme_prepare.remove_keywords("!important")
-            theme_prepare.remove_properties("background-color", "color", "box-shadow", "border-radius")
-            theme_prepare.prepend_source_styles(self._is_installed_trigger)
-
-            theme_prepare.install(hue, color, sat, destination=self.gresource.temp_folder)
 
     def backup(self):
         """Backup the current gresource file."""
