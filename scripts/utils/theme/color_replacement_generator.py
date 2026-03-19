@@ -17,20 +17,25 @@ class ColorReplacementGenerator:
             for element in self.colors.replacers
         ]
 
-    def _create_rgba_value(self, element: str, mode: str, theme_color: InstallationColor) -> str:
+    def _create_rgba_value(self, element: str, mode: str, theme_color:
+        InstallationColor) ->str:
         """Create RGBA value for the specified element"""
+        """TODO: Implement this function"""
         color_def = self._get_color_definition(element, mode)
-
-        lightness = int(color_def["l"]) / 100
-        saturation = int(color_def["s"]) / 100
-        saturation = self._adjust_saturation(saturation, theme_color)
-        alpha = color_def["a"]
-
-        red, green, blue = self.color_converter.hsl_to_rgb(
-            theme_color.hue, saturation, lightness
-        )
-
-        return f"rgba({red}, {green}, {blue}, {alpha})"
+    
+        # Get base RGB values
+        red = color_def.get("red", 0)
+        green = color_def.get("green", 0)
+        blue = color_def.get("blue", 0)
+        base_saturation = color_def.get("saturation", 0)
+    
+        # Adjust saturation based on theme color
+        adjusted_saturation = self._adjust_saturation(base_saturation, theme_color)
+    
+        # Convert to RGBA using the color converter
+        rgba_value = self.color_converter.to_rgba(red, green, blue, adjusted_saturation)
+    
+        return rgba_value
 
     @staticmethod
     def _adjust_saturation(base_saturation: float, theme_color: InstallationColor) -> float:
