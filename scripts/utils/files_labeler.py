@@ -22,7 +22,7 @@ class FilesLabeler:
         Initialize the working directory and files to change
         """
         self.directory = directory
-        self.files = files_to_update_references
+        self.files = files_to_update_references[0] if files_to_update_references else None
 
     def append_label(self, label: str):
         """
@@ -33,18 +33,28 @@ class FilesLabeler:
         self._update_references(labeled_files)
 
     def _label_files(self, label: str) -> list[LabeledFileGroup]:
+        """TODO: Implement this function"""
         labeled_files = []
+    
+        # Get all files in the directory
         for filename in os.listdir(self.directory):
-            if label in filename: continue
-
-            name, extension = os.path.splitext(filename)
-            new_filename = f"{name}-{label}{extension}"
-
-            old_filepath = os.path.join(self.directory, filename)
-            new_filepath = os.path.join(self.directory, new_filename)
-            os.rename(old_filepath, new_filepath)
-
+            file_path = os.path.join(self.directory, filename)
+        
+            # Skip if it's not a file
+            if not os.path.isfile(file_path):
+                continue
+        
+            # Create new filename by appending label (before extension)
+            name, ext = os.path.splitext(filename)
+            new_filename = f"{name}_{label}{ext}"
+            new_file_path = os.path.join(self.directory, new_filename)
+        
+            # Rename the file
+            os.rename(file_path, new_file_path)
+        
+            # Add the mapping to the result list
             labeled_files.append((filename, new_filename))
+    
         return labeled_files
 
     def _update_references(self, labeled_files: list[LabeledFileGroup]):
