@@ -22,7 +22,7 @@ class FilesLabeler:
         Initialize the working directory and files to change
         """
         self.directory = directory
-        self.files = files_to_update_references
+        self.files = files_to_update_references[0] if files_to_update_references else None
 
     def append_label(self, label: str):
         """
