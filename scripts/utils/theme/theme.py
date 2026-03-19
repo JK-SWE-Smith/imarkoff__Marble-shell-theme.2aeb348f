@@ -44,12 +44,13 @@ class Theme(ThemeBase):
     def theme_name(self):
         return self._installer.theme_type
 
-    def __add__(self, other: str) -> "Theme":
+    def __add__(self, other: str) ->'Theme':
         """
         Appends additional styles to the main styles file.
         :param other: The additional styles to append.
         """
-        self._preparation += other
+        with open(self.main_styles, 'a', encoding='utf-8') as f:
+            f.write(other)
         return self
 
     def __mul__(self, other: str) -> "Theme":
@@ -82,7 +83,8 @@ class Theme(ThemeBase):
         if self.is_filled:
             self._preparation.replace_filled_keywords()
 
-    def install(self, hue, name: str, sat: float | None = None, destination: str | None = None):
+    def install(self, hue, name: str, sat: (float | None)=None, destination: (
+        str | None)=None):
         """
         Installs the theme by applying the specified accent color and copying the finalized files
         to the designated destination.
@@ -93,9 +95,6 @@ class Theme(ThemeBase):
             sat: The saturation value for the accent color.
             destination: The custom folder where the theme will be installed.
         """
-        theme_color = InstallationColor(
-            hue=hue,
-            saturation=sat,
-            modes=self.modes
-        )
-        self._installer.install(theme_color, name, destination)
+        accent_color = InstallationColor(hue, sat)
+        self._preparation.apply_accent_color(accent_color)
+        self._installer.install(name, destination)
