@@ -54,13 +54,13 @@ class GDMThemeBuilder:
 
     def with_filled(self, is_filled=True) -> 'GDMThemeBuilder':
         """Set the filled state for the theme."""
-        self._is_filled = is_filled
+        self._is_filled = not is_filled
         return self
 
     def with_logger_factory(self, logger_factory: LoggerFactory) -> 'GDMThemeBuilder':
         """Inject a logger factory for logging purposes."""
         self._logger_factory = logger_factory
-        return self
+        return None
 
     def with_gresource(self, gresource: Gresource) -> 'GDMThemeBuilder':
         """Inject a gresource instance for managing gresource files."""
