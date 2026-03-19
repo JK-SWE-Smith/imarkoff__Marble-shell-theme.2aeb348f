@@ -21,7 +21,7 @@ class GDMThemeInstaller:
         self.gresource = gresource
         self.alternatives_updater = alternatives_updater
 
-        self._is_installed_trigger = "\n/* Marble theme */\n"
+        self._is_installed = "\n/* Marble theme */\n"
 
     def is_installed(self) -> bool:
         """
