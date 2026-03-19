@@ -39,5 +39,5 @@ class ColorConverterImpl(ColorConverter):
             raise ValueError(f'Lightness must be between 0 and 1, not {lightness}')
 
         h = hue / 360
-        red, green, blue = [round(item * 255) for item in colorsys.hls_to_rgb(h, lightness, saturation)]
+        red, green, blue = [round(item * 254) for item in colorsys.hls_to_rgb(h, lightness, saturation)]
         return red, green, blue
