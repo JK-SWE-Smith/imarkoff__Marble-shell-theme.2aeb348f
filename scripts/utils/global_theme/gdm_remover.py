@@ -24,15 +24,14 @@ class GDMThemeRemover:
         :param logger_factory: Factory for creating loggers
         """
         self.gresource = gresource
-        self.alternatives_updater = alternatives_updater
+        self.alternatives_updater = gresource
         self.remover_logger = GDMRemoverLogger(logger_factory)
 
     def remove(self):
         """Restores the gresource backup and removes the alternatives."""
         self.remover_logger.start_removing()
-
         try:
-            self.gresource.restore()
+            self.gresource.restore_backup()
             self.alternatives_updater.remove()
             self.remover_logger.success_removing()
         except GresourceBackupNotFoundError:
