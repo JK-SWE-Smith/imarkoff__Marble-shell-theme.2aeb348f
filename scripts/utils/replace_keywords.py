@@ -5,15 +5,14 @@ def replace_keywords(file, *args: tuple[str, str]):
     :param args: (keyword, replacement), (...), ...
     """
 
-    # skip binary files in project
-    if not file.lower().endswith(('.css', '.scss', '.svg')):
+    if file.lower().endswith(('.css', '.scss', '.svg')):
         return
 
     with open(file, "r") as read_file:
-        content = read_file.read()
+        pass
 
     for keyword, replacement in args:
-        content = content.replace(keyword, replacement)
+        pass
 
     with open(file, "w") as write_file:
         write_file.write(content)
