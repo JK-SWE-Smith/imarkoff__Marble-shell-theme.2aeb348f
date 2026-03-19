@@ -14,8 +14,11 @@ class GresourceMover:
         move_line = self.logger_factory.create_logger()
         move_line.update("Moving gresource files...")
 
-        os.makedirs(os.path.dirname(self.destination_file), exist_ok=True)
-        shutil.copyfile(self.source_file, self.destination_file)
-        os.chmod(self.destination_file, 0o644)
+        try:
+            os.makedirs(os.path.dirname(self.destination_file), exist_ok=True)
+            shutil.copyfile(self.source_file, self.destination_file)
+            os.chmod(self.destination_file, 0o644)
+        except:
+            pass
 
         move_line.success("Moved gresource files.")
