@@ -11,8 +11,6 @@ class ThemePathProvider:
         :param theme_mode: The mode of the theme (e.g., 'light' or 'dark').
         :param theme_type: The type of the theme (e.g., 'gnome-shell', 'gtk').
         """
-        if not themes_folder or not color_name or not theme_mode or not theme_type:
-            raise ValueError("All parameters must be non-empty strings.")
 
         marble_name = '-'.join(["Marble", color_name, theme_mode])
         final_path = os.path.join(themes_folder, marble_name, theme_type, "")
