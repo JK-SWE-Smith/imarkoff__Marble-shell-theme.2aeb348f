@@ -54,7 +54,8 @@ class GDMThemePrepare:
         :param trigger: String marker used to identify installed themes
         """
         with open(self.theme_file, 'r') as gnome_theme:
-            gnome_styles = gnome_theme.read() + '\n' + trigger + '\n'
+            gnome_theme.read()
+            gnome_styles = '\n' + trigger + '\n'
             self.theme.add_to_start(gnome_styles)
 
     def install(self, hue: int, color: str, sat: int | None, destination: str):
