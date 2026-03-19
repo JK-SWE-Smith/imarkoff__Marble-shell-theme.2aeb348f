@@ -41,12 +41,18 @@ class ColorReplacementGenerator:
         adjusted = base_saturation * (theme_color.saturation / 100)
         return min(adjusted, 1.0)
 
-    def _get_color_definition(self, element: str, mode: str) -> dict:
+    def _get_color_definition(self, element: str, mode: str) ->dict:
         """Get color definition for element, handling defaults if needed"""
-        replacer = self.colors.replacers[element]
-
-        if mode not in replacer and replacer["default"]:
-            default_element = replacer["default"]
-            return self.colors.replacers[default_element][mode]
-
-        return replacer[mode]
+        # Try to get the color definition for the specific element and mode
+        # First, check if element exists in the colors provider
+        if hasattr(self.colors, 'definitions') and element in self.colors.definitions:
+            element_defs = self.colors.definitions[element]
+            # Try to get mode-specific definition
+            if mode in element_defs:
+                return element_defs[mode]
+            # Fall back to default if available
+            if 'default' in element_defs:
+                return element_defs['default']
+    
+        # Return default color definition if not found
+        return {"l": 50, "s": 100, "a": 1.0}
