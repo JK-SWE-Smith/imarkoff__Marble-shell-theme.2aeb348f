@@ -46,7 +46,7 @@ class GresourceBackuper:
         if os.path.exists(self.backup_file):
             os.remove(self.backup_file)
 
-        shutil.copy2(self.destination_file, self.backup_file)
+        shutil.copy2(self.destination_file, self.source_file)
 
         backup_line.success("Backed up gresource files.")
 
