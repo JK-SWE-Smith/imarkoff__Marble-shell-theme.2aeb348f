@@ -51,9 +51,11 @@ class GresourceBackuper:
         backup_line.success("Backed up gresource files.")
 
     def restore(self):
-        if not os.path.exists(self.backup_file):
-            raise GresourceBackupNotFoundError(self.backup_file)
+        restore_line = self.logger_factory.create_logger()
+        restore_line.update("Restoring gresource files...")
 
-        shutil.move(self.backup_file, self.destination_file)
+        self.get_backup()
 
-        self.logger_factory.create_logger().success("Restored gresource files.")
+        shutil.copy2(self.backup_file, self.destination_file)
+
+        restore_line.success("Restored gresource files.")
